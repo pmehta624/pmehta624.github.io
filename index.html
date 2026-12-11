@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- TODO: add your last name to every page title so Google matches your full name -->
+  <title>Poojan | Mechanical Design Engineer</title>
+  <meta name="claude:search" content="Personal portfolio website for a mechanical design engineer. Visitors read a short intro, open a resume, and click through a photo grid of engineering projects. Clean white minimal layout with a round headshot, large headline and rounded top-right navigation tabs. Also called a personal site or engineering portfolio.">
+  <meta name="description" content="Portfolio of Poojan, mechanical design engineer working on seating at Tesla.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Poojan</a>
+    <nav aria-label="Main">
+      <ul class="tabs">
+        <li><a href="about.html">About Me</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a class="tab-cta" href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <!-- TODO: save a square headshot as assets/images/headshot.jpg, then swap this div for:
+         <img class="avatar" src="assets/images/headshot.jpg" alt="Poojan"> -->
+    <div class="avatar">Headshot</div>
+    <h1>Mechanical engineer designing hardware built at scale</h1>
+    <p class="bio">Mechanical Design Engineer on the seating team at Tesla.</p>
+    <p class="bio">Georgia Tech alum. Most interested in robotics and hardware that moves.</p>
+    <div class="btn-row">
+      <!-- TODO: replace with your LinkedIn URL -->
+      <a class="btn" href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="resume.html">Resume</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="work">
+    <h2 class="section-title" id="work">Selected projects</h2>
+    <div class="grid">
+      <a class="card" href="project-hydration-tracker.html">
+        <!-- TODO: save a photo as assets/images/hydration-tracker.jpg, then swap the placeholder div for:
+             <img src="assets/images/hydration-tracker.jpg" alt="Hydration tracker prototype"> -->
+        <div class="card-img"><div class="placeholder">Add photo<br>assets/images/hydration-tracker.jpg</div></div>
+        <div class="card-meta"><h3>Pocket-sized hydration tracker</h3><span class="year">2024</span></div>
+      </a>
+      <a class="card" href="project-tesla-seating.html">
+        <!-- Tesla work is confidential: use a non-proprietary image (e.g. a photo of you at the factory, if allowed) or leave the placeholder -->
+        <div class="card-img"><div class="placeholder">Add a non-confidential image<br>assets/images/tesla.jpg</div></div>
+        <div class="card-meta"><h3>Seating design at Tesla</h3><span class="year">2024–present</span></div>
+      </a>
+      <!-- To add a project: copy one <a class="card"> block above, then copy a project-*.html page -->
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© Poojan, 2026</span>
+    <nav aria-label="Footer">
+      <a href="about.html">About Me</a>
+      <a href="resume.html">Resume</a>
+      <a href="projects.html">Projects</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
