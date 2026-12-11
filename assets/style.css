@@ -94,8 +94,8 @@ a { color: inherit; }
   align-items: center;
 }
 .avatar {
-  width: 112px;
-  height: 112px;
+  width: 168px;
+  height: 168px;
   border-radius: 50%;
   border: 1px solid var(--line);
   background: var(--surface);
