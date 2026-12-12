@@ -4,68 +4,42 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Poojan Mehta | Mechanical Design Engineer</title>
-  <meta name="claude:search" content="Personal portfolio website for a mechanical design engineer. Visitors read a short intro, open a resume, and click through a photo grid of engineering projects. Clean white minimal layout with a round headshot, large headline and rounded top-right navigation tabs. Also called a personal site or engineering portfolio.">
-  <meta name="description" content="Portfolio of Poojan Mehta, mechanical design engineer working on seating at Tesla.">
-  <link rel="stylesheet" href="assets/style.css">
+  <meta name="description" content="Poojan Mehta, mechanical design engineer. Portfolio coming soon.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/dm-sans@5/index.css">
+  <style>
+    :root { color-scheme: dark; --bg: #121315; --line: #2c2e32; --ink: #f1f1ef; --muted: #9b9da2; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      padding: 32px 24px; background: var(--bg); color: var(--ink);
+      font-family: "DM Sans Variable", "DM Sans", system-ui, sans-serif; line-height: 1.6;
+      -webkit-font-smoothing: antialiased; text-align: center;
+    }
+    main { max-width: 34rem; display: flex; flex-direction: column; align-items: center; }
+    img { width: 136px; height: 136px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); margin-bottom: 28px; }
+    h1 { font-size: clamp(2.2rem, 7vw, 3.2rem); font-weight: 500; letter-spacing: -0.025em; line-height: 1.05; margin: 0 0 10px; }
+    .role { font-size: 1.15rem; margin: 0 0 6px; }
+    .note { color: var(--muted); margin: 0 0 28px; }
+    .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    a { display: inline-block; padding: 10px 18px; border-radius: 10px; text-decoration: none; font-weight: 500;
+        background: var(--ink); color: var(--bg); }
+    a:hover { background: #d4d4d1; }
+    a.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+    a.ghost:hover { background: var(--line); }
+    a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  </style>
 </head>
 <body>
-
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="index.html">Poojan Mehta</a>
-    <nav aria-label="Main">
-      <ul class="tabs">
-        <li><a href="about.html">About Me</a></li>
-        <li><a href="resume.html">Resume</a></li>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a class="tab-cta" href="contact.html">Contact</a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
-
-<main class="wrap">
-  <section class="hero">
-    <img class="avatar" src="assets/images/headshot.jpg" alt="Poojan Mehta" width="168" height="168">
-    <h1>Mechanical engineer building hardware from prototype to production</h1>
-    <p class="bio">Mechanical Design Engineer on the Seating and Safety team at Tesla.</p>
-    <p class="bio">Georgia Tech alum. Most interested in building hardware that makes the world a better place.</p>
-    <div class="btn-row">
-      <a class="btn" href="https://www.linkedin.com/in/poojan-mehta" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="resume.html">Resume</a>
+  <!-- Temporary page while the full portfolio is finished on the "draft" branch. -->
+  <main>
+    <img src="assets/images/headshot.jpg" alt="Poojan Mehta" width="136" height="136">
+    <h1>Poojan Mehta</h1>
+    <p class="role">Mechanical design engineer</p>
+    <p class="note">My portfolio is being updated and will be back soon. In the meantime, you can reach me here.</p>
+    <div class="links">
+      <a href="https://www.linkedin.com/in/poojan-mehta" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="ghost" href="mailto:pmehta624@gmail.com">pmehta624@gmail.com</a>
     </div>
-  </section>
-
-  <section aria-labelledby="work">
-    <h2 class="section-title" id="work">Selected projects</h2>
-    <div class="grid">
-      <a class="card" href="project-hydration-tracker.html">
-        <!-- TODO: save a photo as assets/images/hydration-tracker.jpg, then swap the placeholder div for:
-             <img src="assets/images/hydration-tracker.jpg" alt="Hydration tracker prototype"> -->
-        <div class="card-img"><div class="placeholder">Add photo<br>assets/images/hydration-tracker.jpg</div></div>
-        <div class="card-meta"><h3>Pocket-sized hydration tracker</h3><span class="year">2024</span></div>
-      </a>
-      <a class="card" href="project-tesla-seating.html">
-        <!-- Tesla work is confidential: use a non-proprietary image (e.g. a photo of you at the factory, if allowed) or leave the placeholder -->
-        <div class="card-img"><div class="placeholder">Add a non-confidential image<br>assets/images/tesla.jpg</div></div>
-        <div class="card-meta"><h3>Seating design at Tesla</h3><span class="year">2024–present</span></div>
-      </a>
-      <!-- To add a project: copy one <a class="card"> block above, then copy a project-*.html page -->
-    </div>
-  </section>
-</main>
-
-<footer class="site-footer">
-  <div class="wrap">
-    <span>© Poojan Mehta, 2026</span>
-    <nav aria-label="Footer">
-      <a href="about.html">About Me</a>
-      <a href="resume.html">Resume</a>
-      <a href="projects.html">Projects</a>
-      <a href="contact.html">Contact</a>
-    </nav>
-  </div>
-</footer>
-
+  </main>
 </body>
 </html>
