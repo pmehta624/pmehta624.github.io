@@ -260,6 +260,12 @@ p, li, dd { max-width: 66ch; }
 .facts dt { color: var(--muted); font-size: 0.9rem; }
 .facts dd { margin: 4px 0 0; }
 .detail-body h2 { margin-top: 40px; }
+.steps-list { padding-left: 1.25em; }
+.steps-list li { margin-bottom: 10px; }
+.table-wrap { overflow-x: auto; }
+.spec-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.spec-table th, .spec-table td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.spec-table th { color: var(--muted); font-weight: 500; font-size: 0.9rem; }
 .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
 .gallery > * {
   aspect-ratio: 4 / 3;

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hydration tracker | Poojan Mehta</title>
-  <meta name="description" content="Pocket-sized hydration tracker: Georgia Tech capstone by Poojan Mehta.">
+  <title>HydrateRx hydration tracker | Poojan Mehta</title>
+  <meta name="description" content="HydrateRx hydration tracker: Georgia Tech team capstone, hardware led by Poojan Mehta.">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -25,13 +25,13 @@
 
 <main class="wrap page">
   <a class="back" href="projects.html">← All projects</a>
-  <h1 class="page-title">Pocket-sized hydration tracker</h1>
-  <p class="lede">A small IoT device that measures how much a patient drinks, built for people with POTS and kidney-related conditions who need to hit daily fluid targets.</p>
+  <h1 class="page-title">HydrateRx hydration tracker</h1>
+  <p class="lede">A weighing puck and cast-silicone boot that turn any reusable water bottle into an automatic intake tracker, for people with POTS, chronic UTIs or kidney stones who need to hit a daily fluid target. It measured intake to a mean error of 0.23 oz against a ±2 oz spec.</p>
 
   <dl class="facts">
-    <div><dt>Context</dt><dd>Georgia Tech team capstone, entrepreneurial engineering</dd></div>
-    <div><dt>Role</dt><dd>Mechanical design and integration lead</dd></div>
-    <div><dt>When</dt><dd>Spring 2024</dd></div>
+    <div><dt>Context</dt><dd>Georgia Tech team capstone (Create-X), entrepreneurial engineering</dd></div>
+    <div><dt>Role</dt><dd>Lead engineer, hardware: mechanical design and integration</dd></div>
+    <div><dt>When</dt><dd>Jan – May 2024</dd></div>
   </dl>
 
   <!-- TODO: add a hero image as assets/images/hydration-tracker.jpg -->
@@ -39,13 +39,31 @@
 
   <div class="detail-body">
     <h2>Problem</h2>
-    <p>Patients are told to track fluid intake closely, but logging by hand is unreliable and existing smart bottles are bulky.</p>
+    <p>Patients are told to track fluid intake closely, but logging by hand is unreliable and existing smart bottles are bulky. In our interviews, 93% of people used one reusable bottle and would not replace it, so the hardware had to retrofit onto the bottles they already own. I turned those interviews and a 206-person bottle survey into the design specs.</p>
+
     <h2>What I did</h2>
-    <p>I owned the mechanical design and integration. I designed a near-pocketable 3D-printed enclosure around an ESP32 and a load cell, and made sure the electronics, sensor and housing worked together as one device.</p>
-    <h2>Design challenges</h2>
-    <p><span class="todo">Add 2–3 specifics, e.g. load-cell mounting, packaging the battery, print tolerances, iterations that failed</span></p>
+    <p>This was a team project; I led the hardware, owning the mechanical design and integration.</p>
+    <ol class="steps-list">
+      <li><strong>Sensing down-select.</strong> Scored flow-meter, capacitance, ultrasonic and load-cell concepts on accuracy and robustness, and chose direct weighing.</li>
+      <li><strong>Puck design (SolidWorks).</strong> Designed a three-plate stack that routes the full bottle weight through a cantilevered 3 kg bar load cell, with a holding plate for the ESP32 and amplifier. Thinned it over several revisions.</li>
+      <li><strong>Boot tooling.</strong> Made 3D-printed molds for the cast-silicone boot. When the silicone bonded to the one-piece mold, I split it into two vented half-shells and added a snap-lock top. Switched from Dragon Skin 20 to the stiffer Mold Star 20T.</li>
+      <li><strong>Electronics and firmware.</strong> Wired the HX711 bridge amplifier to the ESP32 and wrote a two-step tare, IMU idle gating and a 15 g (about 0.5 oz) sip threshold.</li>
+      <li><strong>Validation.</strong> Ran 20 pour-accuracy trials, drop tests from 2, 4.5 and 6 ft, a submersion test, and a 5-day field test with 7 users.</li>
+    </ol>
+
     <h2>Result</h2>
-    <p><span class="todo">Add numbers: final size, accuracy, battery life, what doctors said</span></p>
+    <div class="table-wrap">
+      <table class="spec-table">
+        <thead><tr><th>Requirement</th><th>Target</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>Intake accuracy</td><td>±2 fl oz</td><td>0.23 oz mean, 0.6 oz worst</td></tr>
+          <tr><td>Boot fit (Stanley, Owala, Hydro Flask, Yeti)</td><td>Ø3.2 in, +0.6 in</td><td>Fits the 6 most popular bottles</td></tr>
+          <tr><td>Drop and water</td><td>10 ft, IP67</td><td>Survived 6 ft and submersion</td></tr>
+          <tr><td>Reading to app</td><td>—</td><td>15 s or less after setting the bottle down</td></tr>
+          <tr><td>Unit cost</td><td>—</td><td>$40 prototype, $12 with a custom PCB</td></tr>
+        </tbody>
+      </table>
+    </div>
 
     <h2>Gallery</h2>
     <!-- TODO: add CAD screenshots, exploded views and prototype photos; swap each div for an <img> -->
