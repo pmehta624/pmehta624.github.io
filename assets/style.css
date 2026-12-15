@@ -1,6 +1,6 @@
 /* =========================================================
    Portfolio stylesheet
-   Clean, white, photo-led. Edit the tokens below to restyle.
+   Dark, minimal, photo-led. Edit the tokens below to restyle.
    ========================================================= */
 @import url("https://cdn.jsdelivr.net/npm/@fontsource-variable/dm-sans@5/index.css");
 
@@ -32,6 +32,12 @@ body {
 img { display: block; max-width: 100%; }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+.skip {
+  position: absolute; left: 12px; top: -48px; z-index: 20;
+  padding: 8px 14px; border-radius: 8px;
+  background: var(--ink); color: var(--bg); text-decoration: none; font-weight: 500;
+}
+.skip:focus { top: 12px; }
 
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
 
@@ -149,6 +155,29 @@ a { color: inherit; }
 .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
 .card:hover .card-img img { transform: scale(1.03); }
 .card-img .placeholder { padding: 24px; }
+
+/* Drawn cover for projects without a photo */
+.card-img.cover {
+  position: relative;
+  border: 1px solid var(--line);
+  background-color: var(--surface);
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: -1px -1px;
+  color: var(--ink);
+  text-align: left;
+}
+.cover-art { width: 40%; height: auto; margin-bottom: 24%; opacity: .85; transition: transform .4s ease; }
+.card:hover .cover-art { transform: translateY(-4px); }
+.cover-stat {
+  position: absolute;
+  left: 24px; right: 24px; bottom: 22px;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.cover-stat strong { font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1; }
+.cover-stat span { color: var(--muted); font-size: 0.9rem; }
 .card-meta {
   display: flex;
   justify-content: space-between;
@@ -176,6 +205,7 @@ a { color: inherit; }
   margin: 0 0 16px;
 }
 .lede { color: var(--muted); font-size: 1.15rem; max-width: 52ch; margin: 0 0 48px; }
+.lede a { color: var(--ink); text-underline-offset: 4px; }
 h2 { font-size: 1.5rem; font-weight: 500; letter-spacing: -0.015em; margin: 56px 0 16px; }
 h3 { font-weight: 500; }
 p, li, dd { max-width: 66ch; }
@@ -322,5 +352,5 @@ p, li, dd { max-width: 66ch; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .card-img img { transition: none; }
+  .card-img img, .cover-art { transition: none; }
 }

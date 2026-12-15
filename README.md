@@ -8,13 +8,15 @@ A plain HTML/CSS site, ready for GitHub Pages. No build step.
 - `project-*.html`: one page per project
 - `assets/style.css`: all styling (colors and font are at the top)
 - `assets/images/`: put your photos here
-- `assets/resume.pdf`: add your resume with this exact name
+- `assets/favicon.svg`: browser tab icon
+- `404.html`: page shown for broken links
+- `sitemap.xml`, `robots.txt`: help search engines find every page
 
-## Before publishing
-Placeholders show up in red with a dashed underline, and grey boxes mark where images go. Search the files for `TODO` to find every one.
-1. Add your last name to the `<title>` in each page.
-2. Add `headshot.jpg`, `portrait.jpg` and `hydration-tracker.jpg` to `assets/images/`, plus `assets/resume.pdf`.
-3. Put your LinkedIn URL in `index.html` and `contact.html`, and your email in `contact.html`.
+## Optional additions
+The site has no visible placeholders. These are ready to switch on when you have the files; each spot has a comment that shows the exact markup.
+1. Project photos: save `assets/images/hydration-tracker.jpg` to replace the drawn cover on the HydrateRx card, and add a hero image and gallery on `project-hydration-tracker.html`.
+2. Resume PDF: upload `assets/resume.pdf`, then uncomment the download buttons and viewer in `resume.html`.
+3. If you add a page, add it to `sitemap.xml` too.
 
 ## Publish on GitHub Pages
 1. Create a repository named `<your-username>.github.io`.
