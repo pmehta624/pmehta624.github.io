@@ -321,11 +321,11 @@ p, li, dd { max-width: 66ch; }
 .muted a { color: var(--ink); text-underline-offset: 3px; }
 .photo { margin: 0 0 8px; max-width: 460px; }
 .photo img { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }
-.photo.wide { max-width: 720px; margin: 32px 0 8px; clear: both; }
 .photo figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 10px; }
 @media (min-width: 900px) {
   .detail-body > .photo { float: right; width: 36%; margin: 8px 0 24px 40px; }
 }
+.detail-body > .photo.wide { float: none; width: auto; max-width: 720px; margin: 32px 0 8px; clear: both; }
 .note {
   background: var(--surface);
   border-radius: var(--radius);
