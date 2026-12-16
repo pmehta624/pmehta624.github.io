@@ -319,6 +319,12 @@ p, li, dd { max-width: 66ch; }
 }
 .video iframe { width: 100%; height: 100%; border: 0; display: block; }
 .muted a { color: var(--ink); text-underline-offset: 3px; }
+.photo { margin: 0 0 8px; max-width: 460px; }
+.photo img { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }
+.photo figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 10px; }
+@media (min-width: 900px) {
+  .detail-body > .photo { float: right; width: 36%; margin: 8px 0 24px 40px; }
+}
 .note {
   background: var(--surface);
   border-radius: var(--radius);
