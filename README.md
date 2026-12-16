@@ -15,7 +15,7 @@ A plain HTML/CSS site, ready for GitHub Pages. No build step.
 ## Optional additions
 The site has no visible placeholders. These are ready to switch on when you have the files; each spot has a comment that shows the exact markup.
 1. Project photos: save `assets/images/hydration-tracker.jpg` to replace the drawn cover on the HydrateRx card, and add a hero image and gallery on `project-hydration-tracker.html`.
-2. Resume PDF: upload `assets/resume.pdf`, then uncomment the download buttons and viewer in `resume.html`.
+2. Resume PDF: replace `assets/resume.pdf` with a new version, keeping that exact name.
 3. If you add a page, add it to `sitemap.xml` too.
 
 ## Publish on GitHub Pages
