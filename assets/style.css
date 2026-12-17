@@ -401,3 +401,5 @@ p, li, dd { max-width: 66ch; }
   html { scroll-behavior: auto; }
   .card-img img, .cover-art { transition: none; }
 }
+.contact-section { margin-top: 72px; }
+.contact-section .section-title { text-align: left; }

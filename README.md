@@ -4,7 +4,7 @@ A plain HTML/CSS site, ready for GitHub Pages. No build step.
 
 ## Files
 - `index.html`: home page (headshot, intro, project grid)
-- `about.html`, `resume.html`, `projects.html`, `contact.html`: the tabs
+- `index.html` (home, with all projects), `resume.html`, `contact.html` (about + contact): the tabs
 - `project-*.html`: one page per project
 - `assets/style.css`: all styling (colors and font are at the top)
 - `assets/images/`: put your photos here
@@ -26,4 +26,4 @@ The site has no visible placeholders. These are ready to switch on when you have
 
 ## Add a project
 1. Copy `project-hydration-tracker.html` to a new name, such as `project-robot-arm.html`, and edit it.
-2. In `index.html` and `projects.html`, copy one `<a class="card">` block and point it at the new page.
+2. In `index.html`, copy one `<a class="card">` block and point it at the new page.
