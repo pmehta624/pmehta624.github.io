@@ -410,3 +410,5 @@ p, li, dd { max-width: 66ch; }
 .report-link { margin-top: 40px; }
 .report-link a { color: var(--ink); text-underline-offset: 3px; }
 @media (max-width: 640px) { .phones { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.shots.natural { align-items: start; }
+.shots.natural img { aspect-ratio: auto; object-fit: initial; padding: 0; background: none; }
