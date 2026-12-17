@@ -86,37 +86,72 @@
     <p class="muted">From AFR5 to AFR10, drag fell by 18% and the average run time dropped by 22 ms.</p>
 
     <h2>4. Wheel design</h2>
-    <p>Slow-motion footage showed that the wheels spin slower than the car travels, so they slide more than they roll and their spin is wasted energy.</p>
+    <p>Slow-motion footage showed that the wheels spin slower than the car travels, so they slide more than they roll and their spin is wasted energy. That set the goal: the lightest, lowest-friction wheel that still survives a race.</p>
     <ul class="steps-list">
-      <li><strong>Heavy or light.</strong> We tested a heavy, thick-rimmed wheel that spins less against a light one that wastes less energy. Light wheels clearly won.</li>
-      <li><strong>Materials.</strong> We compared aluminum, resin, aerogel and nylon. Aerogel (Airloy X103) was the lightest, at 0.2 g/cm³, but we couldn't machine it reliably, so we used SLS nylon PA12.</li>
-      <li><strong>Sleeves.</strong> After wheels chipped at Nationals, we added PTFE-filled Delrin sleeves lathed to 0.3 mm thick to lower friction.</li>
-      <li><strong>Caps and bearings.</strong> We chose integrated wheel caps for better aerodynamics. Each wheel uses two hybrid ceramic bearings with Si₃N₄ balls, which steadied the wheel for much less than full ceramic bearings would cost.</li>
+      <li><strong>Heavy or light.</strong> We tested a heavy, thick-rimmed wheel that spins less against a light one that wastes less energy. Slow-motion RPM analysis showed light wheels clearly won.</li>
+      <li><strong>Caps.</strong> Inspired by the Tesla Model 3's aero wheels, we compared integrated and separate wheel caps. Integrated caps won on aerodynamics for only a 0.078% increase in energy use per wheel.</li>
+      <li><strong>Bearings.</strong> Two hybrid ceramic bearings per wheel, with Si₃N₄ balls, kept the wheel stable on both axes. Full ceramic bearings cost far more for little gain.</li>
     </ul>
 
+    <h3>Wheel material</h3>
+    <p>Wheels chipped and broke at Nationals, so we compared stronger materials than 3D-printed resin.</p>
+    <div class="compare">
+      <div><h4>Aluminum</h4><ul><li class="pro">Easy to manufacture</li><li class="pro">Easy access via Novelis</li><li class="con">Heavy</li><li class="con">High coefficient of friction</li></ul></div>
+      <div><h4>Resin</h4><ul><li class="pro">Easy to print</li><li class="pro">High strength-to-weight ratio</li><li class="con">Brittle</li><li class="con">Dense</li></ul></div>
+      <div class="chosen"><h4>Nylon <span class="badge yes">Chosen</span></h4><ul><li class="pro">Easy to 3D print</li><li class="pro">Light weight</li><li class="con">Fine powder leakage</li><li class="con">Warps</li></ul></div>
+      <div><h4>Aerogel</h4><ul><li class="pro">Ultra light weight</li><li class="pro">Great strength-to-weight ratio</li><li class="con">Time consuming to machine</li><li class="con">Brittle</li></ul></div>
+    </div>
+    <p class="muted">Aerogel (Airloy X103, 0.2 g/cm³) was the first choice, but we couldn't machine it reliably. Nylon won on turnaround time and print quality.</p>
+
+    <h3>Sleeve material</h3>
+    <div class="compare">
+      <div><h4>PTFE</h4><ul><li class="pro">Low friction</li><li class="pro">Coatable</li><li class="con">Difficult to machine</li><li class="con">Heavy</li></ul></div>
+      <div><h4>PEEK</h4><ul><li class="pro">High strength</li><li class="pro">Lightweight</li><li class="con">High coefficient of friction</li><li class="con">Expensive</li></ul></div>
+      <div><h4>Delrin</h4><ul><li class="pro">Easy to machine</li><li class="pro">Relatively low friction</li><li class="con">Heavy</li><li class="con">Low strength-to-weight ratio</li></ul></div>
+      <div class="chosen"><h4>PTFE-filled Delrin <span class="badge yes">Chosen</span></h4><ul><li class="pro">Easy to machine</li><li class="pro">Ultra low friction</li><li class="con">Reduced strength</li><li class="con">Material inconsistencies</li></ul></div>
+    </div>
+    <p class="muted">PTFE-filled Delrin could be lathed down to 0.3 mm thick sleeves, a good match for light, low-friction wheels.</p>
+    <div class="shots">
+      <figure><img src="assets/images/f1-wheel-heavy.jpg" alt="Two heavy green 3D-printed wheels" loading="lazy"><figcaption>Heavy wheels for the heavy vs. light test.</figcaption></figure>
+      <figure><img src="assets/images/f1-wheel-caps.jpg" alt="Two wheel cap prototypes side by side" loading="lazy"><figcaption>Wheel cap prototypes.</figcaption></figure>
+      <figure><img src="assets/images/f1-sleeve-lathe.jpg" alt="A wheel held in a lathe chuck" loading="lazy"><figcaption>Lathing a wheel sleeve.</figcaption></figure>
+      <figure><img src="assets/images/f1-wheel-sleeves.jpg" alt="Black wheels with bearings next to a sleeve" loading="lazy"><figcaption>Wheels with bearings and a sleeve.</figcaption></figure>
+    </div>
+
     <h2>5. CAD and design for manufacturing</h2>
-    <figure class="photo wide">
-      <img src="assets/images/f1-design-steps.jpg" alt="Four steps from a hand sketch to a dimensioned sketch, lofted body and finished CAD part" width="1120" height="710" loading="lazy">
-      <figcaption>From sketch to finished part in Fusion 360.</figcaption>
-    </figure>
+    <div class="shots contain four">
+      <figure><img src="assets/images/f1-step1.jpg" alt="Hand sketch of the car" loading="lazy"><figcaption>Step 1: sketch.</figcaption></figure>
+      <figure><img src="assets/images/f1-step2.jpg" alt="Dimensioned Fusion 360 sketch of the car side profile" loading="lazy"><figcaption>Step 2: dimensioned sketch.</figcaption></figure>
+      <figure><img src="assets/images/f1-step3.jpg" alt="Lofted car body with profile sketches" loading="lazy"><figcaption>Step 3: lofted body.</figcaption></figure>
+      <figure><img src="assets/images/f1-step4.jpg" alt="Finished CAD part with a selected face" loading="lazy"><figcaption>Step 4: detailed part.</figcaption></figure>
+    </div>
     <ul class="steps-list">
       <li><strong>Parametric and direct modeling.</strong> We used parametric modeling for regulated dimensions and the lift channel, direct modeling for the front split, and T-splines for free-form surfaces.</li>
       <li><strong>Airfoil sweep.</strong> We wrote a program that ran through more than 1,000 NACA airfoils to choose the rear wing, and we generated part variants in MATLAB to import into Fusion 360.</li>
       <li><strong>FEA shape optimization.</strong> We removed material that carried no load to stay at the 50-gram limit.</li>
       <li><strong>Manufacturability.</strong> Every edge was filleted to the ball-nose cutter's radius, walls were at least 1.3 mm thick, and dimensions had 0.5 mm of tolerance for machining.</li>
     </ul>
+    <div class="shots contain">
+      <figure><img src="assets/images/f1-fea-opt1.jpg" alt="FEA shape optimization result on a wheel holder and axle" loading="lazy"><figcaption>FEA shape optimization of the wheel holder.</figcaption></figure>
+      <figure><img src="assets/images/f1-fea-opt2.jpg" alt="Second FEA shape optimization result" loading="lazy"><figcaption>Shape optimization showing where material can go.</figcaption></figure>
+    </div>
 
     <h2>6. Virtual testing</h2>
-    <figure class="photo wide">
-      <img src="assets/images/f1-cfd.jpg" alt="Four CFD flow-line plots of the car's channels, wing and wheels" width="1095" height="860" loading="lazy">
-      <figcaption>CFD flow lines over the lift channel, rear wing and wheels.</figcaption>
-    </figure>
-    <p>After comparing SimScale, Autodesk CFD and SolidWorks Flow Simulation, we ran CFD in SolidWorks and analyzed the results in MATLAB. FEA checked the wheels, the thin side plates, the 3D-printed axles and the front wing, which carries most of the load when the car stops. Some of the gains:</p>
-    <ul class="steps-list">
-      <li>Raising the rear wing cut drag by more than 10%.</li>
-      <li>Changing the rear wing sweep cut drag by 0.013 N, and relief cutouts in the endplates cut another 0.03 N.</li>
-      <li>FEA let us validate a 0.7-gram wheel before making it, saving more than $1,000 in material.</li>
-    </ul>
+    <p>We used virtual testing as the step between design and physical testing: CFD to judge aerodynamics, and FEA to make sure parts met their loads with a safety margin. After comparing SimScale, Autodesk CFD and SolidWorks Flow Simulation, we ran CFD in SolidWorks and analyzed the results in MATLAB.</p>
+    <h3>CFD</h3>
+    <div class="shots">
+      <figure><img src="assets/images/f1-cfd1.jpg" alt="CFD flow lines through the front of the car" loading="lazy"><figcaption>Flow lines over the front of the car.</figcaption></figure>
+      <figure><img src="assets/images/f1-cfd2.jpg" alt="CFD pressure plot and flow lines over a wing" loading="lazy"><figcaption>Pressure and flow over a wing.</figcaption></figure>
+      <figure><img src="assets/images/f1-cfd3.jpg" alt="CFD flow lines along the car body" loading="lazy"><figcaption>Flow along the body.</figcaption></figure>
+      <figure><img src="assets/images/f1-cfd4.jpg" alt="CFD flow lines around the wheels, seen from the front" loading="lazy"><figcaption>Flow around the wheels, front view.</figcaption></figure>
+    </div>
+    <h3>FEA</h3>
+    <p>FEA checked the wheels, the thin outer side plates, the 3D-printed axles that replaced carbon fiber, and the front wing, which carries most of the load when the car stops.</p>
+    <div class="shots three contain">
+      <figure><img src="assets/images/f1-fea-wheel.jpg" alt="FEA stress plot of a wheel" loading="lazy"><figcaption>Wheel stress, 2.6 MPa max.</figcaption></figure>
+      <figure><img src="assets/images/f1-fea-axle.jpg" alt="FEA stress plot of a wheel and axle" loading="lazy"><figcaption>Wheel and axle.</figcaption></figure>
+      <figure><img src="assets/images/f1-fea-wing.jpg" alt="FEA stress plot of the front wing" loading="lazy"><figcaption>Front wing under the stopping load.</figcaption></figure>
+    </div>
 
     <h2>7. Physical testing</h2>
     <div class="shots">
@@ -130,19 +165,73 @@
       <li><strong>Flow visualization.</strong> We used Flow-Viz paint, a smoke wind tunnel and clay on printed cars to find rough wing angles before refining them.</li>
     </ul>
 
-    <h2>8. Manufacturing and assembly</h2>
-    <figure class="photo wide">
-      <img src="assets/images/f1-cnc.jpg" alt="The car body being milled on a 4th-axis CNC, with matching CAM toolpaths" width="1090" height="890" loading="lazy">
-      <figcaption>4th-axis milling of the body and the CAM toolpaths for it.</figcaption>
-    </figure>
+    <h2>8. Post-test evaluations</h2>
+    <p>Each feature was tuned by testing options against each other. Drag values are from CFD.</p>
+
+    <h3>Side pods</h3>
+    <p>Extending an outer side pod plate beside the wheel cut vortices and gave the air from the endplates a surface to follow, without adding frontal area.</p>
+    <div class="opts three">
+      <figure><img src="assets/images/f1-pod-a.jpg" alt="Side view of side pod option A" loading="lazy"><figcaption><strong>Drag 0.201 N</strong> <span class="badge yes">Chosen</span></figcaption></figure>
+      <figure><img src="assets/images/f1-pod-b.jpg" alt="Side view of side pod option B" loading="lazy"><figcaption><strong>Drag 0.221 N</strong> <span class="badge no">Rejected</span></figcaption></figure>
+      <figure><img src="assets/images/f1-pod-c.jpg" alt="Side view of side pod option C" loading="lazy"><figcaption><strong>Drag 0.237 N</strong> <span class="badge no">Rejected</span></figcaption></figure>
+    </div>
+
+    <h3>Pocketing</h3>
+    <p>Pocketing the side pods and diffuser saved enough weight to allow a full-length nose cone and rectangular side pods. It added a little drag, but the weight saving was worth it.</p>
+    <div class="opts">
+      <figure><img src="assets/images/f1-pocket-a.jpg" alt="Top view of the pocketed body" loading="lazy"><figcaption><strong>Pocketed, drag 0.234 N</strong> <span class="badge yes">Chosen</span></figcaption></figure>
+      <figure><img src="assets/images/f1-pocket-b.jpg" alt="Top view of the solid body" loading="lazy"><figcaption><strong>Solid, drag 0.215 N</strong> <span class="badge no">Rejected</span></figcaption></figure>
+    </div>
+
+    <h3>Lift channel</h3>
+    <p>CFD set the underbody curvature to make as much lift as our physical-testing limits allowed, while cutting both drag and torque.</p>
+    <div class="opts three">
+      <figure><img src="assets/images/f1-lift-a.jpg" alt="Side view of the first lift channel" loading="lazy"><figcaption><strong>Drag 0.257 N</strong> <span class="badge no">Rejected</span></figcaption></figure>
+      <figure><img src="assets/images/f1-lift-b.jpg" alt="Side view of the curved lift channel" loading="lazy"><figcaption><strong>Drag 0.246 N</strong> <span class="badge yes">Chosen</span></figcaption></figure>
+      <figure><img src="assets/images/f1-lift-chart.jpg" alt="Chart of lift channel torque against distance from the center of mass" loading="lazy"><figcaption>Torque against the channel's distance from the center of mass.</figcaption></figure>
+    </div>
+
+    <h3>Front wing endplates</h3>
+    <p>Flow lines showed where air was getting trapped on the endplates. Relief cutouts and a tuned angle cut drag by 0.03 N.</p>
+    <div class="opts three">
+      <figure><img src="assets/images/f1-end-a.jpg" alt="Front wing with swept endplates" loading="lazy"><figcaption><strong>Drag 0.242 N</strong> <span class="badge yes">Chosen</span></figcaption></figure>
+      <figure><img src="assets/images/f1-end-b.jpg" alt="Front wing with disc-shaped endplates" loading="lazy"><figcaption><strong>Drag 0.272 N</strong> <span class="badge no">Rejected</span></figcaption></figure>
+      <figure><img src="assets/images/f1-end-chart.jpg" alt="Chart of front wing endplate drag against endplate angle" loading="lazy"><figcaption>Drag against endplate angle.</figcaption></figure>
+    </div>
+
+    <h3>Rear wing</h3>
+    <p>Raising the rear wing cut drag by more than 10% from earlier designs, tuning its sweep angle saved another 0.013 N, and testing airfoil shapes found the best drag-to-lift ratio.</p>
+    <div class="shots contain">
+      <figure><img src="assets/images/f1-height.jpg" alt="Rear wing at different heights on the car" loading="lazy"><figcaption>Rear wing height options.</figcaption></figure>
+      <figure><img src="assets/images/f1-height-chart.jpg" alt="Chart of drag against rear wing height above the nose cone" loading="lazy"><figcaption>Drag against wing height.</figcaption></figure>
+      <figure><img src="assets/images/f1-sweep.jpg" alt="Three rear wing sweep angles seen from above" loading="lazy"><figcaption>Rear wing sweep options.</figcaption></figure>
+      <figure><img src="assets/images/f1-sweep-chart.jpg" alt="Chart of drag against rear wing sweep angle" loading="lazy"><figcaption>Drag against sweep angle.</figcaption></figure>
+      <figure><img src="assets/images/f1-airfoils.jpg" alt="Outlines of the NACA 0012, NACA 63(2)-215 and LS(1)-0417 airfoils" loading="lazy"><figcaption>Airfoils compared.</figcaption></figure>
+      <figure><img src="assets/images/f1-airfoil-chart.jpg" alt="Chart of drag for different NACA airfoil shapes" loading="lazy"><figcaption>Drag by airfoil shape.</figcaption></figure>
+    </div>
+
+    <h3>Aerogel wheels</h3>
+    <p>FEA let us design and validate a 0.7-gram wheel before making it, judged by its minimum safety factor. It saved more than $1,000 in material.</p>
+    <div class="opts">
+      <figure><img src="assets/images/f1-aero-a.jpg" alt="FEA safety factor plot of the first wheel design" loading="lazy"><figcaption><strong>Safety factor 0.602</strong> <span class="badge no">Rejected</span></figcaption></figure>
+      <figure><img src="assets/images/f1-aero-b.jpg" alt="FEA safety factor plot of the final wheel design" loading="lazy"><figcaption><strong>Safety factor 2.837</strong> <span class="badge yes">Chosen</span></figcaption></figure>
+    </div>
+
+    <h2>9. Manufacturing and assembly</h2>
+    <div class="shots">
+      <figure><img src="assets/images/f1-cnc1.jpg" alt="Car body milled in the 4th-axis fixture" loading="lazy"><figcaption>Milled body in the 4th-axis fixture.</figcaption></figure>
+      <figure><img src="assets/images/f1-cnc2.jpg" alt="4th-axis CNC milling the car block" loading="lazy"><figcaption>Milling on the 4th axis.</figcaption></figure>
+      <figure><img src="assets/images/f1-cnc3.jpg" alt="CAM simulation of a ball-nose cutter on the block" loading="lazy"><figcaption>CAM simulation in Fusion 360.</figcaption></figure>
+      <figure><img src="assets/images/f1-cnc4.jpg" alt="CAM toolpaths around the car block" loading="lazy"><figcaption>Toolpaths for all four sides.</figcaption></figure>
+    </div>
     <ul class="steps-list">
       <li><strong>4th-axis CNC.</strong> We moved to a 4th-axis setup after Nationals, with targets of all four sides in 2.5 hours and 0.2 mm accuracy. We built the toolpaths in Fusion 360 CAM, 3D-printed a support to stop the block from twisting, and hand-edited the G-code to join all four sides into one program.</li>
       <li><strong>Outsourcing.</strong> We ordered SLS nylon parts from Shapeways, and Novelis lathed our wheel sleeves, which saved more than 40 hours.</li>
       <li><strong>Finishing.</strong> "Heat sanding" under a lamp melted the foam's surface pores and halved finishing time. A 3D scanner kept the body within 0.2 mm of spec, and printed jigs aligned the parts during assembly.</li>
     </ul>
 
-    <h2>9. The final car</h2>
-    <figure class="photo wide">
+    <h2>10. The final car</h2>
+    <figure class="photo full">
       <img src="assets/images/f1-exploded.jpg" alt="Exploded view of the final car showing the rear wing, body, wheel holders, front split, bearings, inner wheels, side pods and wheel sleeves" width="2000" height="1182" loading="lazy">
       <figcaption>Exploded view of the World Finals car, from our team's engineering portfolio.</figcaption>
     </figure>
