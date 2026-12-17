@@ -403,3 +403,10 @@ p, li, dd { max-width: 66ch; }
 }
 .contact-section { margin-top: 72px; }
 .contact-section .section-title { text-align: left; }
+.phones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin: 16px 0 24px; }
+.phones figure { margin: 0; }
+.phones img { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); background: #fff; }
+.phones figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 10px; }
+.report-link { margin-top: 40px; }
+.report-link a { color: var(--ink); text-underline-offset: 3px; }
+@media (max-width: 640px) { .phones { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
