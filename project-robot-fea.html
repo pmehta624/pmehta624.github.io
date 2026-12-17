@@ -36,11 +36,11 @@
 <main id="main" class="wrap page">
   <a class="back" href="index.html#work">← All projects</a>
   <h1 class="page-title">Robot CAD and FEA</h1>
-  <p class="lede">A Georgia Tech team project: modeling Clank, the robot from <em>Ratchet &amp; Clank</em>, in Siemens NX from reference images alone, then putting him through three FEA scenarios, each checked against hand calculations.</p>
+  <p class="lede">A three-person Georgia Tech team project: modeling Clank, the robot from <em>Ratchet &amp; Clank</em>, in Siemens NX from reference images alone, then putting him through three FEA scenarios, each checked against hand calculations.</p>
 
   <dl class="facts">
     <div><dt>Course</dt><dd>ME 4042, Georgia Tech</dd></div>
-    <div><dt>Team</dt><dd>3 students</dd></div>
+    <div><dt>Role</dt><dd>Hand modeling and buckling analysis</dd></div>
     <div><dt>When</dt><dd>Fall 2023</dd></div>
   </dl>
 
@@ -54,6 +54,7 @@
     <p>Clank has no published dimensions, so the first job was to work out his size and how his parts might really fit together. Then we chose three scenarios from the kind of trouble he gets into in the games: a fall onto his head, holding back closing walls, and an overheating power core. Each used a different type of simulation, and each was checked against a hand calculation.</p>
 
     <h2>2. Geometric modeling</h2>
+    <p class="muted">My part: I modeled the hands and ran the arm buckling analysis in scenario 2.</p>
     <p>We scaled each body part from reference images on a grid, then built four subassemblies: arms, legs, head and torso. The torso came out at roughly 104.5 × 117.6 × 156.75 mm.</p>
     <ul class="steps-list">
       <li><strong>Arms.</strong> A palm with pin holes for multi-part fingers joined with pin-and-clevis joints. A forearm and shoulder use ball-and-socket joints, with a 20° draft so the forearm never hits the palm. The forearm and bicep lengths were parametric so they could be changed during optimization.</li>
