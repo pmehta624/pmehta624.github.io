@@ -605,3 +605,12 @@ body { overflow-x: clip; }
 .case .photo.full { float: none; max-width: none; width: 100%; margin: 8px 0 0; }
 .tiles.fill img { object-fit: cover; padding: 0; background: var(--surface); aspect-ratio: auto; }
 .tiles.narrow { max-width: 640px; }
+.tiles.four { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.tiles.screens img { aspect-ratio: auto; padding: 0; background: none; }
+.tiles.after { margin-top: 20px; }
+.tiles .wide img { aspect-ratio: auto; }
+.case .explode { margin: 36px auto 0; }
+@media (hover: hover) and (min-width: 701px) {
+  .split .tiles.four a:hover img { transform: scale(1.9); }
+  .split .tiles.four figure:nth-child(4n) img { transform-origin: right center; }
+}
