@@ -562,3 +562,33 @@ h1, h2, h3, h4, .brand, .hero h1, .page-title, .section-title, .card-meta h3,
 }
 @media (max-width: 700px) { .split { grid-template-columns: 1fr; gap: 24px; } .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .tiles, .tiles.two { grid-template-columns: 1fr; } }
+
+/* Intro animation (home page): car drives the headshot in, then drives off */
+body { overflow-x: clip; }
+.intro { position: relative; width: 168px; height: 168px; margin-bottom: 28px; }
+.intro .avatar { position: relative; z-index: 2; margin: 0; }
+.intro-car { position: absolute; left: 50%; top: 104px; width: 200px; height: 64px; margin-left: -100px; overflow: visible; z-index: 1; opacity: 0; pointer-events: none; }
+.intro-car .car-body, .intro-car .car-line, .intro-car .wheel circle { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.intro-car .car-body { fill: var(--bg); }
+.intro-car .wheel circle { fill: var(--bg); }
+.intro-car .wheel circle:first-child { stroke-dasharray: 10 5; }
+.intro-car .speed { stroke: var(--muted); stroke-width: 2; }
+.intro-play .intro-car { animation: intro-car 2.6s forwards; }
+.intro-play .intro-car .wheel { transform-box: fill-box; transform-origin: center; animation: intro-wheel .5s linear 5; }
+.intro-play .intro .avatar { animation: intro-avatar 2.6s both; }
+@keyframes intro-car {
+  0%   { opacity: 1; transform: translateX(-65vw); animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  40%  { opacity: 1; transform: translateX(0); }
+  62%  { opacity: 1; transform: translateX(0); animation-timing-function: cubic-bezier(.6, 0, .9, .4); }
+  99%  { opacity: 1; transform: translateX(65vw); }
+  100% { opacity: 0; transform: translateX(65vw); }
+}
+@keyframes intro-avatar {
+  0%   { transform: translate(-65vw, -12px) scale(.5); animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  40%  { transform: translate(0, -12px) scale(.5); animation-timing-function: ease-out; }
+  50%  { transform: translate(0, -46px) scale(.62); animation-timing-function: ease-in; }
+  62%  { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+@keyframes intro-wheel { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .intro-car { display: none; } .intro .avatar { animation: none !important; } }
