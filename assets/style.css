@@ -603,4 +603,5 @@ body { overflow-x: clip; }
 @keyframes intro-wheel { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .intro-car { display: none; } .intro .avatar { animation: none !important; } }
 .case .photo.full { float: none; max-width: none; width: 100%; margin: 8px 0 0; }
-.tiles.photo img { object-fit: cover; padding: 0; background: var(--surface); aspect-ratio: auto; }
+.tiles.fill img { object-fit: cover; padding: 0; background: var(--surface); aspect-ratio: auto; }
+.tiles.narrow { max-width: 640px; }
