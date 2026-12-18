@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HydrateRx hydration tracker | Poojan Mehta</title>
+  <meta name="claude:search" content="Project write-up for a hydration-tracking device: a weighing puck and silicone boot that fit under a water bottle. Readers see the problem, design steps, an exploded view of the puck they can pull apart, CAD, app screens and a results table. Dark portfolio page with photos and engineering drawings.">
+  <meta name="description" content="HydrateRx hydration tracker: Georgia Tech team capstone, hardware led by Poojan Mehta.">
+  <link rel="canonical" href="https://poojanmehta.me/project-hydration-tracker.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#121315">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Poojan Mehta">
+  <meta property="og:title" content="HydrateRx hydration tracker | Poojan Mehta">
+  <meta property="og:description" content="HydrateRx hydration tracker: Georgia Tech team capstone, hardware led by Poojan Mehta.">
+  <meta property="og:url" content="https://poojanmehta.me/project-hydration-tracker.html">
+  <meta property="og:image" content="https://poojanmehta.me/assets/images/headshot.jpg">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Poojan Mehta</a>
+    <nav aria-label="Main">
+      <ul class="tabs">
+        <li><a href="index.html" aria-current="page">Projects</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a class="tab-cta" href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap page">
+  <a class="back" href="index.html#work">← All projects</a>
+  <h1 class="page-title">HydrateRx hydration tracker</h1>
+  <p class="lede">A weighing puck and cast-silicone boot that turn any reusable water bottle into an automatic intake tracker, for people with POTS, chronic UTIs or kidney stones who need to hit a daily fluid target. It measured intake to a mean error of 0.23 oz against a ±2 oz spec.</p>
+
+  <dl class="facts">
+    <div><dt>Context</dt><dd>Georgia Tech team capstone (Create-X), entrepreneurial engineering</dd></div>
+    <div><dt>Role</dt><dd>Lead engineer, hardware: mechanical design and integration</dd></div>
+    <div><dt>When</dt><dd>Jan – May 2024</dd></div>
+  </dl>
+
+  <div class="detail-body">
+    <div class="shots natural">
+      <figure><img src="assets/images/hx-boot.jpg" alt="Blue silicone HydrateRx boot on the bottom of a water bottle" loading="lazy"><figcaption>The cast-silicone boot on a bottle.</figcaption></figure>
+      <figure><img src="assets/images/hx-boot-bottom.jpg" alt="Underside of the boot showing the yellow puck" loading="lazy"><figcaption>The puck seated in the bottom of the boot.</figcaption></figure>
+    </div>
+
+    <h2>Problem</h2>
+    <p>For people with POTS, chronic UTIs or kidney stones, drinking enough water is part of the treatment. POTS patients are given a high daily fluid target to keep their blood volume up and hold off dizziness and fainting. People prone to kidney stones or UTIs are told to drink steadily through the day to keep their urine dilute and flush the urinary tract. Falling short can mean a flare-up, another infection or another stone.</p>
+    <p>Most of these patients track intake from memory or by logging every drink by hand, which is easy to forget and hard to trust. What they need is tracking that happens on its own, is accurate enough to act on, and works with the bottle they already carry. In our interviews, 93% used one reusable bottle and would not replace it, which ruled out a dedicated smart bottle. Our team turned those interviews and a 206-person bottle survey into the design specs.</p>
+
+    <div class="shots natural">
+      <figure><img src="assets/images/hx-brands.jpg" alt="Pie chart of water bottle brands used by survey respondents" loading="lazy"><figcaption>Bottle brands from our 206-person survey.</figcaption></figure>
+      <figure><img src="assets/images/hx-sizes.jpg" alt="Pie chart of water bottle sizes used by survey respondents" loading="lazy"><figcaption>Bottle sizes from the same survey. The boot was sized to fit the most popular ones.</figcaption></figure>
+    </div>
+
+    <h2>What I did</h2>
+    <p>This was a team project; I led the hardware, owning the mechanical design and integration.</p>
+    <ol class="steps-list">
+      <li><strong>Sensing down-select.</strong> Scored flow-meter, capacitance, ultrasonic and load-cell concepts on accuracy and robustness, and chose direct weighing.</li>
+      <li><strong>Puck design (SolidWorks).</strong> Designed a three-plate stack that routes the full bottle weight through a cantilevered 3 kg bar load cell, with a holding plate for the ESP32 and amplifier. Thinned it over several revisions.</li>
+      <li><strong>Boot tooling.</strong> Made 3D-printed molds for the cast-silicone boot. When the silicone bonded to the one-piece mold, I split it into two vented half-shells and added a snap-lock top. Switched from Dragon Skin 20 to the stiffer Mold Star 20T.</li>
+      <li><strong>Electronics.</strong> Worked with teammates to wire the load cell through an HX711 amplifier to the ESP32 and fit it all inside the puck. Teammates wrote the firmware, including the two-step tare, IMU idle detection and a 15 g (about 0.5 oz) sip threshold.</li>
+      <li><strong>Validation.</strong> Ran 20 pour-accuracy trials, drop tests from 2, 4.5 and 6 ft, a submersion test, and a 5-day field test with 7 users.</li>
+    </ol>
+    <figure class="explode" id="puck">
+      <h3>How the puck goes together</h3>
+      <p>Hover over the drawing, or use the button, to pull the stack apart. Simplified and not to scale; the assembly drawing below shows the real layout.</p>
+      <svg viewBox="0 0 640 300" role="img" aria-labelledby="puck-t">
+        <title id="puck-t">Simplified exploded view of the HydrateRx puck: top plate, bar load cell, holding plate with the ESP32 and HX711, bottom plate, and the cast-silicone boot.</title>
+        <g class="part p5"><path d="M74 104 V178 Q74 194 90 194 H390 Q406 194 406 178 V104" fill="none" stroke="#4f7fc4" stroke-width="10" stroke-linecap="round"/><g class="lbl"><line x1="414" y1="194" x2="452" y2="194"/><text x="460" y="199">Cast-silicone boot</text></g></g>
+        <g class="part p4"><rect x="92" y="162" width="296" height="14" rx="4" fill="#2c2d32" stroke="#8d8a84"/><g class="lbl"><line x1="396" y1="169" x2="452" y2="169"/><text x="460" y="174">Bottom plate</text></g></g>
+        <g class="part p3"><rect x="100" y="146" width="280" height="10" rx="3" fill="#2c2d32" stroke="#8d8a84"/><rect x="170" y="138" width="110" height="8" rx="2" fill="#3f6b52"/><g class="lbl"><line x1="388" y1="148" x2="452" y2="148"/><text x="460" y="153">Holding plate, ESP32 + HX711</text></g></g>
+        <g class="part p2"><rect x="120" y="126" width="240" height="10" rx="2" fill="#c3c7cf"/><g class="lbl"><line x1="368" y1="131" x2="452" y2="131"/><text x="460" y="136">3 kg bar load cell</text></g></g>
+        <g class="part p1"><rect x="92" y="108" width="296" height="14" rx="4" fill="#2c2d32" stroke="#8d8a84"/><g class="lbl"><line x1="396" y1="115" x2="452" y2="115"/><text x="460" y="120">Top plate</text></g></g>
+      </svg>
+      <button type="button" id="puck-btn" aria-pressed="false">Pull it apart</button>
+    </figure>
+    <div class="shots natural">
+      <figure><img src="assets/images/hx-cad-top.jpg" alt="CAD model of the puck, top view" loading="lazy"><figcaption>Puck CAD, top.</figcaption></figure>
+      <figure><img src="assets/images/hx-cad-bottom.jpg" alt="CAD model of the puck, bottom view" loading="lazy"><figcaption>Puck CAD, bottom.</figcaption></figure>
+      <figure><img src="assets/images/hx-puck.jpg" alt="Opened 3D-printed puck showing the load cell, battery and electronics" loading="lazy"><figcaption>Inside the puck: load cell on one plate, electronics on the other.</figcaption></figure>
+      <figure><img src="assets/images/hx-wiring.jpg" alt="Wiring diagram from the load cell to the HX711 amplifier and ESP32" loading="lazy"><figcaption>Wiring from the load cell to the amplifier and ESP32.</figcaption></figure>
+    </div>
+    <figure class="photo full">
+      <img src="assets/images/hx-assembly.jpg" alt="Exploded assembly drawing of the puck and boot mold with a parts list" width="1299" height="1008" loading="lazy">
+      <figcaption>Assembly drawing of the puck and the two-piece boot mold.</figcaption>
+    </figure>
+
+    <h2>Companion app</h2>
+    <p>Our team's app turned the puck's readings into a daily goal, an hourly intake graph and a drink log, with a symptom log patients can share with their doctor. The daily goal formula came from interviews with urologists and accounts for weight, age, exercise and condition. Reminders fire against bi-hourly targets.</p>
+    <div class="phones">
+      <figure><img src="assets/images/hx-app-home.jpg" alt="App home screen with a goal ring at 47% and an hourly intake graph" loading="lazy"><figcaption>Home: goal ring and hourly intake.</figcaption></figure>
+      <figure><img src="assets/images/hx-app-goal.jpg" alt="App screen explaining how the daily goal is calculated" loading="lazy"><figcaption>How the goal is calculated.</figcaption></figure>
+      <figure><img src="assets/images/hx-app-add.jpg" alt="App screen for adding a drink manually" loading="lazy"><figcaption>Adding a drink by hand.</figcaption></figure>
+      <figure><img src="assets/images/hx-app-profile.jpg" alt="App profile screen with monthly completion and symptom log" loading="lazy"><figcaption>Profile and symptom log.</figcaption></figure>
+    </div>
+    <div class="shots natural">
+      <figure><img src="assets/images/hx-goal-formula.jpg" alt="Equation for recommended daily fluid intake" loading="lazy"><figcaption>The daily fluid intake formula.</figcaption></figure>
+      <figure><img src="assets/images/hx-schedule.jpg" alt="Bi-hourly intake targets that trigger reminders" loading="lazy"><figcaption>Bi-hourly targets that trigger reminders.</figcaption></figure>
+    </div>
+    <p>In a 5-day test with 7 users (5 with POTS and 2 with recurring kidney stones), the share of days users hit their goal rose from 73% to 85% after we added more reminders. By the last two days, every user hit their goal.</p>
+
+
+    <h2>Result</h2>
+    <div class="table-wrap">
+      <table class="spec-table">
+        <thead><tr><th>Requirement</th><th>Target</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>Intake accuracy</td><td>±2 fl oz</td><td>0.23 oz mean, 0.6 oz worst</td></tr>
+          <tr><td>Boot fit (Stanley, Owala, Hydro Flask, Yeti)</td><td>Ø3.2 in, +0.6 in</td><td>Fits the 6 most popular bottles</td></tr>
+          <tr><td>Drop and water</td><td>10 ft, IP67</td><td>Survived 6 ft and submersion</td></tr>
+          <tr><td>Reading to app</td><td>—</td><td>15 s or less after setting the bottle down</td></tr>
+          <tr><td>Unit cost</td><td>—</td><td>$40 prototype, $12 with a custom PCB</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="report-link">If you'd like to read the full report, <a href="assets/hydraterx-capstone-report.pdf" target="_blank" rel="noopener">click here</a>.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© Poojan Mehta, 2026</span>
+    <nav aria-label="Footer">
+      <a href="index.html">Projects</a>
+      <a href="resume.html">Resume</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+{
+  const fig = document.getElementById('puck');
+  const btn = document.getElementById('puck-btn');
+  btn.addEventListener('click', () => {
+    const open = fig.classList.toggle('open');
+    btn.setAttribute('aria-pressed', String(open));
+    btn.textContent = open ? 'Put it back' : 'Pull it apart';
+  });
+}
+</script>
+</body>
+</html>

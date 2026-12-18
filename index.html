@@ -3,43 +3,84 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Poojan Mehta | Mechanical Design Engineer</title>
-  <meta name="description" content="Poojan Mehta, mechanical design engineer. Portfolio coming soon.">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/dm-sans@5/index.css">
-  <style>
-    :root { color-scheme: dark; --bg: #121315; --line: #2c2e32; --ink: #f1f1ef; --muted: #9b9da2; }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; min-height: 100vh; display: grid; place-items: center;
-      padding: 32px 24px; background: var(--bg); color: var(--ink);
-      font-family: "DM Sans Variable", "DM Sans", system-ui, sans-serif; line-height: 1.6;
-      -webkit-font-smoothing: antialiased; text-align: center;
-    }
-    main { max-width: 34rem; display: flex; flex-direction: column; align-items: center; }
-    img { width: 136px; height: 136px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); margin-bottom: 28px; }
-    h1 { font-size: clamp(2.2rem, 7vw, 3.2rem); font-weight: 500; letter-spacing: -0.025em; line-height: 1.05; margin: 0 0 10px; }
-    .role { font-size: 1.15rem; margin: 0 0 6px; }
-    .note { color: var(--muted); margin: 0 0 28px; }
-    .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-    a { display: inline-block; padding: 10px 18px; border-radius: 10px; text-decoration: none; font-weight: 500;
-        background: var(--ink); color: var(--bg); }
-    a:hover { background: #d4d4d1; }
-    a.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
-    a.ghost:hover { background: var(--line); }
-    a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-  </style>
+  <title>Poojan portfolio (preview)</title>
+  <meta name="claude:search" content="Personal portfolio home page of a mechanical design engineer. Visitors see a headshot and a short personal intro, then a grid of project thumbnails that open full write-ups. Dark design with wide industrial headings and serif body text.">
+  <meta name="description" content="Portfolio of Poojan Mehta, mechanical design engineer working on seating at Tesla.">
+  <link rel="canonical" href="https://poojanmehta.me/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#111214">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Poojan Mehta">
+  <meta property="og:title" content="Poojan Mehta | Mechanical Design Engineer">
+  <meta property="og:description" content="Portfolio of Poojan Mehta, mechanical design engineer working on seating at Tesla.">
+  <meta property="og:url" content="https://poojanmehta.me/">
+  <meta property="og:image" content="https://poojanmehta.me/assets/images/headshot.jpg">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <!-- Temporary page while the full portfolio is finished on the "draft" branch. -->
-  <main>
-    <img src="assets/images/headshot.jpg" alt="Poojan Mehta" width="136" height="136">
-    <h1>Poojan Mehta</h1>
-    <p class="role">Mechanical design engineer</p>
-    <p class="note">My portfolio is being updated and will be back soon. In the meantime, you can reach me here.</p>
-    <div class="links">
-      <a href="https://www.linkedin.com/in/poojan-mehta" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="ghost" href="mailto:pmehta624@gmail.com">pmehta624@gmail.com</a>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Poojan Mehta</a>
+    <nav aria-label="Main">
+      <ul class="tabs">
+        <li><a href="index.html" aria-current="page">Projects</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a class="tab-cta" href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero">
+    <img class="avatar" src="assets/images/headshot.jpg" alt="Poojan Mehta" width="168" height="168">
+    <h1>Hi, I'm Poojan.</h1>
+    <p class="bio">Mechanical design engineer on Tesla's seating team and a Georgia Tech alum.</p>
+    <p class="bio">Outside of work I'm usually traveling, trying a new cuisine or watching whatever game is on.</p>
+    <p class="now"><strong>Now:</strong> designing a seat mechanism for autonomous driving · San Francisco · US citizen</p>
+    <div class="btn-row">
+      <a class="btn" href="https://www.linkedin.com/in/poojan-mehta" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost" href="resume.html">Resume</a>
     </div>
-  </main>
+  </section>
+
+  <section aria-labelledby="work">
+    <h2 class="section-title" id="work">Projects</h2>
+    <div class="grid">
+      <a class="card" href="project-tesla-seating.html">
+        <div class="card-img"><img src="assets/images/tesla.jpg" alt="Poojan Mehta standing beside a Tesla sign" style="object-position: center 70%" loading="lazy"></div>
+        <div class="card-meta"><h3>Seating design at Tesla</h3><span class="year">2024–present</span></div>
+      </a>
+      <a class="card" href="project-hydration-tracker.html">
+        <div class="card-img"><img src="assets/images/hydration-tracker.jpg" alt="HydrateRx boot and puck on the bottom of a water bottle" loading="lazy"></div>
+        <div class="card-meta"><h3>HydrateRx hydration tracker</h3><span class="year">2024</span></div>
+      </a>
+      <a class="card" href="project-robot-fea.html">
+        <div class="card-img light"><img src="assets/images/clank-card.jpg" alt="CAD render of the robot model" loading="lazy"></div>
+        <div class="card-meta"><h3>Robot CAD and FEA</h3><span class="year">2023</span></div>
+      </a>
+      <a class="card" href="project-f1-in-schools.html">
+        <div class="card-img light"><img src="assets/images/f1-card.jpg" alt="Render of the AeroFlow Racing F1 in Schools car" loading="lazy"></div>
+        <div class="card-meta"><h3>F1 in Schools race car</h3><span class="year">2018</span></div>
+      </a>
+      <!-- To add a project: copy one <a class="card"> block above, then copy a project-*.html page -->
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© Poojan Mehta, 2026</span>
+    <nav aria-label="Footer">
+      <a href="index.html">Projects</a>
+      <a href="resume.html">Resume</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</footer>
+
 </body>
 </html>

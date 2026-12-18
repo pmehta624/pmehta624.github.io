@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Robot CAD and FEA | Poojan Mehta</title>
+  <meta name="description" content="Modeling a video game robot in Siemens NX and testing it with impact, buckling and thermal FEA.">
+  <link rel="canonical" href="https://poojanmehta.me/project-robot-fea.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#121315">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Poojan Mehta">
+  <meta property="og:title" content="Robot CAD and FEA | Poojan Mehta">
+  <meta property="og:description" content="Modeling a video game robot in Siemens NX and testing it with impact, buckling and thermal FEA.">
+  <meta property="og:url" content="https://poojanmehta.me/project-robot-fea.html">
+  <meta property="og:image" content="https://poojanmehta.me/assets/images/clank-front.jpg">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Poojan Mehta</a>
+    <nav aria-label="Main">
+      <ul class="tabs">
+        <li><a href="index.html" aria-current="page">Projects</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a class="tab-cta" href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap page">
+  <a class="back" href="index.html#work">← All projects</a>
+  <h1 class="page-title">Robot CAD and FEA</h1>
+  <p class="lede">A three-person Georgia Tech team project: modeling Clank, the robot from <em>Ratchet &amp; Clank</em>, in Siemens NX from reference images alone, then putting him through three FEA scenarios, each checked against hand calculations.</p>
+
+  <dl class="facts">
+    <div><dt>Course</dt><dd>ME 4042, Georgia Tech</dd></div>
+    <div><dt>Role</dt><dd>Hand modeling and buckling analysis</dd></div>
+    <div><dt>When</dt><dd>Fall 2023</dd></div>
+  </dl>
+
+  <div class="detail-body">
+    <div class="shots natural">
+      <figure><img src="assets/images/clank-front.jpg" alt="Front view of the finished robot CAD assembly" loading="lazy"><figcaption>Final assembly, front.</figcaption></figure>
+      <figure><img src="assets/images/clank-back.jpg" alt="Back view of the finished robot CAD assembly" loading="lazy"><figcaption>Final assembly, back.</figcaption></figure>
+    </div>
+
+    <h2>1. Goal</h2>
+    <p>Clank has no published dimensions, so the first job was to work out his size and how his parts might really fit together. Then we chose three scenarios from the kind of trouble he gets into in the games: a fall onto his head, holding back closing walls, and an overheating power core. Each used a different type of simulation, and each was checked against a hand calculation.</p>
+
+    <h2>2. Geometric modeling</h2>
+    <p class="muted">My part: I modeled the hands and ran the arm buckling analysis in scenario 2.</p>
+    <p>We scaled each body part from reference images on a grid, then built four subassemblies: arms, legs, head and torso. The torso came out at roughly 104.5 × 117.6 × 156.75 mm.</p>
+    <ul class="steps-list">
+      <li><strong>Arms.</strong> A palm with pin holes for multi-part fingers joined with pin-and-clevis joints. A forearm and shoulder use ball-and-socket joints, with a 20° draft so the forearm never hits the palm. The forearm and bicep lengths were parametric so they could be changed during optimization.</li>
+      <li><strong>Head.</strong> Swept along spline profiles and guide curves, then hollowed by subtracting a scaled copy. The jaw was cut from a scaled-up copy so it fits with clearance.</li>
+      <li><strong>Legs.</strong> One leg segment is reused for the upper and lower leg. The feet were built from splines, bounded planes and fill surfaces sewn into a solid.</li>
+      <li><strong>Torso.</strong> Upper and lower halves edited in the assembly so their curved edges meet seamlessly, with side plates for the shoulders.</li>
+    </ul>
+    <div class="shots natural three">
+      <figure><img src="assets/images/clank-palm.jpg" alt="CAD model of the palm with screw heads" loading="lazy"><figcaption>Palm.</figcaption></figure>
+      <figure><img src="assets/images/clank-forearm.jpg" alt="CAD model of the forearm with ball joint" loading="lazy"><figcaption>Forearm with ball joint.</figcaption></figure>
+      <figure><img src="assets/images/clank-legs.jpg" alt="Leg assembly with feet and joint shields" loading="lazy"><figcaption>Leg assembly.</figcaption></figure>
+      <figure><img src="assets/images/clank-head-curves.jpg" alt="Spline profiles and guide curves for the head sweep" loading="lazy"><figcaption>Head sweep curves.</figcaption></figure>
+      <figure><img src="assets/images/clank-head.jpg" alt="Finished head with jaw and antenna" loading="lazy"><figcaption>Finished head.</figcaption></figure>
+      <figure><img src="assets/images/clank-torso.jpg" alt="Torso assembly" loading="lazy"><figcaption>Torso assembly.</figcaption></figure>
+    </div>
+
+    <h2>3. Scenario 1: impact</h2>
+    <p>Clank falls 20 m and lands on the back of his head on a steel plate. We modeled the aluminum 6061 head against a stainless 310 plate, split on its plane of symmetry to halve solve time, and raised the impact acceleration until the strain energy matched the fall's potential energy (20,160 mJ for the half model).</p>
+    <div class="shots natural three">
+      <figure><img src="assets/images/clank-impact-mesh.jpg" alt="Meshed head resting on a steel plate" loading="lazy"><figcaption>Tetrahedral mesh on the head, swept mesh on the plate.</figcaption></figure>
+      <figure><img src="assets/images/clank-impact-result.jpg" alt="Von Mises stress cross-section of the head at impact" loading="lazy"><figcaption>Von Mises stress at the impact zone.</figcaption></figure>
+      <figure><img src="assets/images/clank-impact-conv.jpg" alt="Chart of max stress against reciprocal mesh size" loading="lazy"><figcaption>Mesh convergence.</figcaption></figure>
+    </div>
+    <ul class="steps-list">
+      <li><strong>Result.</strong> 1,663 MPa peak stress and a 29,683 N impact force. That is far above aluminum's 240 MPa yield, so the head would deform permanently.</li>
+      <li><strong>Hand check.</strong> Hertz contact between a 100 mm sphere and a flat plate gave 1,226 MPa, about 26% off. That's the same order of magnitude, which is reasonable given the linear material model.</li>
+    </ul>
+
+    <h2>4. Scenario 2: arm buckling</h2>
+    <p>Clank is trapped between closing walls and pushes back with one arm. We ran a linear buckling analysis on the arm with a 50 kN wall force, cutting the palm in the idealized part so the load went through the wrist joint. The arm was meshed at 5 mm, with a 1 mm mesh at the shoulder pin holes.</p>
+    <div class="shots natural">
+      <figure><img src="assets/images/clank-buckle-load.jpg" alt="Meshed arm with the wall force applied to the palm" loading="lazy"><figcaption>50 kN load on the palm.</figcaption></figure>
+      <figure><img src="assets/images/clank-buckle-mode.jpg" alt="Mode 1 buckling shape of the arm" loading="lazy"><figcaption>Mode 1 buckling shape.</figcaption></figure>
+      <figure><img src="assets/images/clank-buckle-conv.jpg" alt="Chart of mode 1 eigenvalue against reciprocal mesh size" loading="lazy"><figcaption>Eigenvalue convergence: below 5 mm, mesh size barely matters.</figcaption></figure>
+      <figure><img src="assets/images/clank-buckle-hand.jpg" alt="Hand calculation of the Euler critical buckling load" loading="lazy"><figcaption>Euler buckling hand check.</figcaption></figure>
+    </div>
+    <ul class="steps-list">
+      <li><strong>Result.</strong> A mode 1 eigenvalue of 8.04, so the arm holds about 402 kN before buckling, about 8 times the wall force.</li>
+      <li><strong>Hand check.</strong> Euler's critical load gave 155 kN. That's lower, but it also shows the arm survives the 50 kN wall.</li>
+    </ul>
+
+    <h2>5. Scenario 3: thermal stress</h2>
+    <p>A virus makes Clank's power core overheat while he is on the moon. We modeled the lower torso with a 20 mm cube core on tubes, heated to 175 °C, plus moon radiation at 70 °C and a 90 °C hip socket. Radiation from the core used view factors of 0.74 to 0.95 based on a parallel-plate approximation.</p>
+    <div class="shots natural">
+      <figure><img src="assets/images/clank-thermal-temp.jpg" alt="Temperature plot of the torso with the hot core" loading="lazy"><figcaption>Temperature distribution.</figcaption></figure>
+      <figure><img src="assets/images/clank-thermal-deform.jpg" alt="Deformation plot of the torso under thermal and mechanical loads" loading="lazy"><figcaption>Deformation under thermal and mechanical loads.</figcaption></figure>
+      <figure><img src="assets/images/clank-thermal-stress.jpg" alt="Stress concentration at the hip socket" loading="lazy"><figcaption>Stress at the hip socket.</figcaption></figure>
+      <figure><img src="assets/images/clank-thermal-conv.jpg" alt="Chart of mesh convergence at the hip socket" loading="lazy"><figcaption>Mesh convergence at the hip socket.</figcaption></figure>
+    </div>
+    <p>Stress reached about 400 MPa where the core tubes meet the wall, and the fixed hip socket also exceeded yield, so both would fail in aluminum. Our thermal-resistance hand check didn't match the FEA well, which pointed to the way we had set up the resistance network.</p>
+
+    <h2>6. Optimization</h2>
+    <p>For the buckling case, the critical load depends on stiffness, moment of inertia and length. We shortened the forearm from 30 to 20 mm and the bicep from 30 to 25 mm. The buckling solve wouldn't converge on the new geometry, but a static run showed peak compressive stress about 23% lower, concentrated at the palm-forearm joint. A joint with more contact area would be the next step.</p>
+    <div class="shots natural">
+      <figure><img src="assets/images/clank-opt-stress.jpg" alt="Von Mises stress on the shortened arm" loading="lazy"><figcaption>Stress on the shortened arm.</figcaption></figure>
+      <figure><img src="assets/images/clank-opt-joint.jpg" alt="Stress concentration near the palm ball joint" loading="lazy"><figcaption>Stress concentrates near the ball joint.</figcaption></figure>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© Poojan Mehta, 2026</span>
+    <nav aria-label="Footer">
+      <a href="index.html">Projects</a>
+      <a href="resume.html">Resume</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
