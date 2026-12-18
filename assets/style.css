@@ -541,6 +541,11 @@ h1, h2, h3, h4, .brand, .hero h1, .page-title, .section-title, .card-meta h3,
 .split .tiles { margin: 4px 0 0; }
 .tiles.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .tiles.one { grid-template-columns: 1fr; }
+.tiles.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.split .tiles.three { gap: 12px; }
+.case .table-wrap { margin: 16px 0 8px; }
+.case > .step > .compare, .case .step > h3 + p + .compare { margin-top: 12px; }
+.tiles figcaption .badge { margin-left: 6px; }
 .tiles .wide { grid-column: 1 / -1; }
 .tiles figure { margin: 0; }
 .tiles a { display: block; position: relative; }
@@ -559,6 +564,8 @@ h1, h2, h3, h4, .brand, .hero h1, .page-title, .section-title, .card-meta h3,
   .split .tiles.two .wide ~ figure:nth-child(odd) img,
   .split .tiles .wide img, .split .tiles.one img { transform-origin: right center; }
   .split .tiles.two .wide ~ figure:nth-child(even) img { transform-origin: center; }
+  .split .tiles.three a:hover img { transform: scale(1.9); }
+  .split .tiles.three figure:nth-child(3n) img { transform-origin: right center; }
 }
 @media (max-width: 700px) { .split { grid-template-columns: 1fr; gap: 24px; } .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .tiles, .tiles.two { grid-template-columns: 1fr; } }
@@ -595,3 +602,4 @@ body { overflow-x: clip; }
 }
 @keyframes intro-wheel { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .intro-car { display: none; } .intro .avatar { animation: none !important; } }
+.case .photo.full { float: none; max-width: none; width: 100%; margin: 8px 0 0; }
