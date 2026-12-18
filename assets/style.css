@@ -520,3 +520,7 @@ h1, h2, h3, h4, .brand, .hero h1, .page-title, .section-title, .card-meta h3,
 @media (prefers-reduced-motion: reduce) {
   .explode .part, .explode .lbl { transition: none; }
 }
+.side-row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+.side-row .shots.mini { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 40px 0 0; }
+.shots.natural.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 900px) { .side-row { grid-template-columns: 1fr; gap: 0; } .shots.natural.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

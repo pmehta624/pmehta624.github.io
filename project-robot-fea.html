@@ -45,13 +45,16 @@
   </dl>
 
   <div class="detail-body">
-    <div class="shots natural">
-      <figure><img src="assets/images/clank-front.jpg" alt="Front view of the finished robot CAD assembly" loading="lazy"><figcaption>Final assembly, front.</figcaption></figure>
-      <figure><img src="assets/images/clank-back.jpg" alt="Back view of the finished robot CAD assembly" loading="lazy"><figcaption>Final assembly, back.</figcaption></figure>
+    <div class="side-row">
+      <div>
+        <h2>1. Goal</h2>
+        <p>Clank has no published dimensions, so the first job was to work out his size and how his parts might really fit together. Then we chose three scenarios from the kind of trouble he gets into in the games: a fall onto his head, holding back closing walls, and an overheating power core. Each used a different type of simulation, and each was checked against a hand calculation.</p>
+      </div>
+      <div class="shots natural mini">
+        <figure><img src="assets/images/clank-front.jpg" alt="Front view of the finished robot CAD assembly" loading="lazy"><figcaption>Final assembly, front.</figcaption></figure>
+        <figure><img src="assets/images/clank-back.jpg" alt="Back view of the finished robot CAD assembly" loading="lazy"><figcaption>Final assembly, back.</figcaption></figure>
+      </div>
     </div>
-
-    <h2>1. Goal</h2>
-    <p>Clank has no published dimensions, so the first job was to work out his size and how his parts might really fit together. Then we chose three scenarios from the kind of trouble he gets into in the games: a fall onto his head, holding back closing walls, and an overheating power core. Each used a different type of simulation, and each was checked against a hand calculation.</p>
 
     <h2>2. Geometric modeling</h2>
     <p class="muted">My part: I modeled the hands and ran the arm buckling analysis in scenario 2.</p>
@@ -62,7 +65,7 @@
       <li><strong>Legs.</strong> One leg segment is reused for the upper and lower leg. The feet were built from splines, bounded planes and fill surfaces sewn into a solid.</li>
       <li><strong>Torso.</strong> Upper and lower halves edited in the assembly so their curved edges meet seamlessly, with side plates for the shoulders.</li>
     </ul>
-    <div class="shots natural three">
+    <div class="shots natural four">
       <figure><img src="assets/images/clank-palm.jpg" alt="CAD model of the palm with screw heads" loading="lazy"><figcaption>Palm.</figcaption></figure>
       <figure><img src="assets/images/clank-forearm.jpg" alt="CAD model of the forearm with ball joint" loading="lazy"><figcaption>Forearm with ball joint.</figcaption></figure>
       <figure><img src="assets/images/clank-legs.jpg" alt="Leg assembly with feet and joint shields" loading="lazy"><figcaption>Leg assembly.</figcaption></figure>
@@ -73,7 +76,7 @@
 
     <h2>3. Scenario 1: impact</h2>
     <p>Clank falls 20 m and lands on the back of his head on a steel plate. We modeled the aluminum 6061 head against a stainless 310 plate, split on its plane of symmetry to halve solve time, and raised the impact acceleration until the strain energy matched the fall's potential energy (20,160 mJ for the half model).</p>
-    <div class="shots natural three">
+    <div class="shots natural four">
       <figure><img src="assets/images/clank-impact-mesh.jpg" alt="Meshed head resting on a steel plate" loading="lazy"><figcaption>Tetrahedral mesh on the head, swept mesh on the plate.</figcaption></figure>
       <figure><img src="assets/images/clank-impact-result.jpg" alt="Von Mises stress cross-section of the head at impact" loading="lazy"><figcaption>Von Mises stress at the impact zone.</figcaption></figure>
       <figure><img src="assets/images/clank-impact-conv.jpg" alt="Chart of max stress against reciprocal mesh size" loading="lazy"><figcaption>Mesh convergence.</figcaption></figure>
@@ -85,7 +88,7 @@
 
     <h2>4. Scenario 2: arm buckling</h2>
     <p>Clank is trapped between closing walls and pushes back with one arm. We ran a linear buckling analysis on the arm with a 50 kN wall force, cutting the palm in the idealized part so the load went through the wrist joint. The arm was meshed at 5 mm, with a 1 mm mesh at the shoulder pin holes.</p>
-    <div class="shots natural">
+    <div class="shots natural three">
       <figure><img src="assets/images/clank-buckle-load.jpg" alt="Meshed arm with the wall force applied to the palm" loading="lazy"><figcaption>50 kN load on the palm.</figcaption></figure>
       <figure><img src="assets/images/clank-buckle-mode.jpg" alt="Mode 1 buckling shape of the arm" loading="lazy"><figcaption>Mode 1 buckling shape.</figcaption></figure>
       <figure><img src="assets/images/clank-buckle-conv.jpg" alt="Chart of mode 1 eigenvalue against reciprocal mesh size" loading="lazy"><figcaption>Eigenvalue convergence: below 5 mm, mesh size barely matters.</figcaption></figure>
@@ -98,7 +101,7 @@
 
     <h2>5. Scenario 3: thermal stress</h2>
     <p>A virus makes Clank's power core overheat while he is on the moon. We modeled the lower torso with a 20 mm cube core on tubes, heated to 175 °C, plus moon radiation at 70 °C and a 90 °C hip socket. Radiation from the core used view factors of 0.74 to 0.95 based on a parallel-plate approximation.</p>
-    <div class="shots natural">
+    <div class="shots natural three">
       <figure><img src="assets/images/clank-thermal-temp.jpg" alt="Temperature plot of the torso with the hot core" loading="lazy"><figcaption>Temperature distribution.</figcaption></figure>
       <figure><img src="assets/images/clank-thermal-deform.jpg" alt="Deformation plot of the torso under thermal and mechanical loads" loading="lazy"><figcaption>Deformation under thermal and mechanical loads.</figcaption></figure>
       <figure><img src="assets/images/clank-thermal-stress.jpg" alt="Stress concentration at the hip socket" loading="lazy"><figcaption>Stress at the hip socket.</figcaption></figure>
@@ -108,7 +111,7 @@
 
     <h2>6. Optimization</h2>
     <p>For the buckling case, the critical load depends on stiffness, moment of inertia and length. We shortened the forearm from 30 to 20 mm and the bicep from 30 to 25 mm. The buckling solve wouldn't converge on the new geometry, but a static run showed peak compressive stress about 23% lower, concentrated at the palm-forearm joint. A joint with more contact area would be the next step.</p>
-    <div class="shots natural">
+    <div class="shots natural three">
       <figure><img src="assets/images/clank-opt-stress.jpg" alt="Von Mises stress on the shortened arm" loading="lazy"><figcaption>Stress on the shortened arm.</figcaption></figure>
       <figure><img src="assets/images/clank-opt-joint.jpg" alt="Stress concentration near the palm ball joint" loading="lazy"><figcaption>Stress concentrates near the ball joint.</figcaption></figure>
     </div>
