@@ -59,15 +59,25 @@
     </section>
 
     <section class="step">
-      <h2>2. Research</h2>
-      <p>I started with the physics: lift and drag equations, form drag versus skin friction, and how the cartridge's thrust creates torque about the center of mass and pushes the nose into the track. I then looked for ideas in real vehicles:</p>
-      <ul class="steps-list">
-        <li><strong>Dallara DW12 (IndyCar).</strong> Suggested by a Cadillac racing designer we met with. It inspired my front wing and how I routed air around the rear wheels.</li>
-        <li><strong>F1 underbodies.</strong> Flipped from making downforce to making lift.</li>
-        <li><strong>Airplane winglets.</strong> Endplates on both wings to keep high- and low-pressure air from mixing and forming vortices.</li>
-        <li><strong>2017 F1 T-wings.</strong> I tested stabilizer fins, but they shed vortices onto the back of the car.</li>
-      </ul>
-      <p>Our team also met with aerospace professors at Georgia Tech and engineers at Novelis to check the ideas.</p>
+      <div class="split">
+        <div>
+        <h2>2. Research</h2>
+        <p>I started with the physics: lift and drag equations, form drag versus skin friction, and how the cartridge's thrust creates torque about the center of mass and pushes the nose into the track. I then looked for ideas in real vehicles:</p>
+        <ul class="steps-list">
+          <li><strong>Dallara DW12 (IndyCar).</strong> Suggested by a Cadillac racing designer we met with. It inspired my front wing and how I routed air around the rear wheels.</li>
+          <li><strong>F1 underbodies.</strong> Flipped from making downforce to making lift.</li>
+          <li><strong>Airplane winglets.</strong> Endplates on both wings to keep high- and low-pressure air from mixing and forming vortices.</li>
+          <li><strong>2017 F1 T-wings.</strong> I tested stabilizer fins, but they shed vortices onto the back of the car.</li>
+        </ul>
+        <p>Our team also met with aerospace professors at Georgia Tech and engineers at Novelis to check the ideas.</p>
+        </div>
+        <div class="tiles two">
+          <figure><a href="assets/images/f1-ref-dallara.jpg" target="_blank" rel="noopener"><img src="assets/images/f1-ref-dallara.jpg" alt="Dallara DW12 IndyCars racing" loading="lazy"></a><figcaption>Dallara DW12 (IndyCar).</figcaption></figure>
+          <figure><a href="assets/images/f1-ref-f1car.jpg" target="_blank" rel="noopener"><img src="assets/images/f1-ref-f1car.jpg" alt="Rear of a Formula 1 car showing its underbody and diffuser" loading="lazy"></a><figcaption>F1 underbody and diffuser.</figcaption></figure>
+          <figure><a href="assets/images/f1-ref-winglet.jpg" target="_blank" rel="noopener"><img src="assets/images/f1-ref-winglet.jpg" alt="Airplane wingtip winglet" loading="lazy"></a><figcaption>Airplane winglet.</figcaption></figure>
+          <figure><a href="assets/images/f1-ref-twing.jpg" target="_blank" rel="noopener"><img src="assets/images/f1-ref-twing.jpg" alt="2017 Formula 1 car with a T-wing" loading="lazy"></a><figcaption>2017 F1 T-wing.</figcaption></figure>
+        </div>
+      </div>
     </section>
 
     <section class="step">
@@ -163,6 +173,7 @@
         <h2>6. Virtual testing</h2>
         <p>I used virtual testing as the step between design and physical testing: CFD to judge aerodynamics, and FEA to make sure parts met their loads with a safety margin.</p>
         <h3>CFD</h3>
+        <p>CFD showed the pressure over each wing and how air moved around the wheels.</p>
         </div>
         <div class="tiles two">
           <figure><a href="assets/images/f1-cfd2.jpg" target="_blank" rel="noopener"><img src="assets/images/f1-cfd2.jpg" alt="CFD pressure plot and flow lines over a wing" loading="lazy"></a><figcaption>Pressure and flow over a wing.</figcaption></figure>
@@ -174,9 +185,8 @@
         <h3>FEA</h3>
         <p>FEA checked the wheels, the thin outer side plates, the 3D-printed axles that replaced carbon fiber, and the front wing, which carries most of the load when the car stops.</p>
         </div>
-        <div class="tiles three">
+        <div class="tiles two">
           <figure><a href="assets/images/f1-fea-wheel.jpg" target="_blank" rel="noopener"><img src="assets/images/f1-fea-wheel.jpg" alt="FEA stress plot of a wheel" loading="lazy"></a><figcaption>Wheel stress, 2.6 MPa max.</figcaption></figure>
-          <figure><a href="assets/images/f1-fea-axle.jpg" target="_blank" rel="noopener"><img src="assets/images/f1-fea-axle.jpg" alt="FEA stress plot of a wheel and axle" loading="lazy"></a><figcaption>Wheel and axle.</figcaption></figure>
           <figure><a href="assets/images/f1-fea-wing.jpg" target="_blank" rel="noopener"><img src="assets/images/f1-fea-wing.jpg" alt="FEA stress plot of the front wing" loading="lazy"></a><figcaption>Front wing under the stopping load.</figcaption></figure>
         </div>
       </div>
@@ -187,10 +197,9 @@
         <div>
         <h2>7. Physical testing</h2>
         <ul class="steps-list">
-          <li><strong>Track testing.</strong> We controlled the conditions: canisters weighed to 7.8–8.2 g of gas, testing at about 75°F and 60% humidity, starting blocks for alignment, and a wiped-down track.</li>
-          <li><strong>Slow motion.</strong> 1,000 fps video showed parts flexing, lift and stability over each run.</li>
-          <li><strong>Water tunnel.</strong> We built a 2-meter tunnel from lumber and HDPE and pulled 3D-printed cars through it with pulleys and weights. To match the Reynolds number of the real race, we ran the cars 16.6 times slower, at about 1.14 m/s.</li>
-          <li><strong>Flow visualization.</strong> We used Flow-Viz paint, a smoke wind tunnel and clay on printed cars to find rough wing angles before refining them.</li>
+          <li><strong>Track testing.</strong> We raced prototypes on a test track and filmed each run at 1,000 fps to see flex, lift and stability.</li>
+          <li><strong>Water tunnel.</strong> We built a 2-meter water tunnel from lumber and HDPE and pulled 3D-printed cars through it to see the flow.</li>
+          <li><strong>Flow visualization.</strong> We used Flow-Viz paint, a smoke wind tunnel and clay on printed cars to find rough wing angles.</li>
         </ul>
         </div>
         <div class="tiles two">
@@ -229,10 +238,9 @@
         <h3>Lift channel</h3>
         <p>I used CFD to set the underbody curvature to make as much lift as the physical-testing limits allowed, while cutting both drag and torque.</p>
         </div>
-        <div class="tiles three">
+        <div class="tiles two">
           <figure><a href="assets/images/f1-lift-a.jpg" target="_blank" rel="noopener"><img src="assets/images/f1-lift-a.jpg" alt="Side view of the first lift channel" loading="lazy"></a><figcaption><strong>Drag 0.257 N</strong> <span class="badge no">Rejected</span></figcaption></figure>
           <figure><a href="assets/images/f1-lift-b.jpg" target="_blank" rel="noopener"><img src="assets/images/f1-lift-b.jpg" alt="Side view of the curved lift channel" loading="lazy"></a><figcaption><strong>Drag 0.246 N</strong> <span class="badge yes">Chosen</span></figcaption></figure>
-          <figure><a href="assets/images/f1-lift-chart.jpg" target="_blank" rel="noopener"><img src="assets/images/f1-lift-chart.jpg" alt="Chart of lift channel torque against distance from the center of mass" loading="lazy"></a><figcaption>Torque against the channel's distance from the center of mass.</figcaption></figure>
         </div>
       </div>
       <div class="split">
@@ -240,10 +248,9 @@
         <h3>Front wing endplates</h3>
         <p>Flow lines showed where air was getting trapped on the endplates. Relief cutouts and a tuned angle cut drag by 0.03 N.</p>
         </div>
-        <div class="tiles three">
+        <div class="tiles two">
           <figure><a href="assets/images/f1-end-a.jpg" target="_blank" rel="noopener"><img src="assets/images/f1-end-a.jpg" alt="Front wing with swept endplates" loading="lazy"></a><figcaption><strong>Drag 0.242 N</strong> <span class="badge yes">Chosen</span></figcaption></figure>
           <figure><a href="assets/images/f1-end-b.jpg" target="_blank" rel="noopener"><img src="assets/images/f1-end-b.jpg" alt="Front wing with disc-shaped endplates" loading="lazy"></a><figcaption><strong>Drag 0.272 N</strong> <span class="badge no">Rejected</span></figcaption></figure>
-          <figure><a href="assets/images/f1-end-chart.jpg" target="_blank" rel="noopener"><img src="assets/images/f1-end-chart.jpg" alt="Chart of front wing endplate drag against endplate angle" loading="lazy"></a><figcaption>Drag against endplate angle.</figcaption></figure>
         </div>
       </div>
       <div class="split">
@@ -253,21 +260,8 @@
         </div>
         <div class="tiles three">
           <figure><a href="assets/images/f1-height.jpg" target="_blank" rel="noopener"><img src="assets/images/f1-height.jpg" alt="Rear wing at different heights on the car" loading="lazy"></a><figcaption>Rear wing height options.</figcaption></figure>
-          <figure><a href="assets/images/f1-height-chart.jpg" target="_blank" rel="noopener"><img src="assets/images/f1-height-chart.jpg" alt="Chart of drag against rear wing height above the nose cone" loading="lazy"></a><figcaption>Drag against wing height.</figcaption></figure>
           <figure><a href="assets/images/f1-sweep.jpg" target="_blank" rel="noopener"><img src="assets/images/f1-sweep.jpg" alt="Three rear wing sweep angles seen from above" loading="lazy"></a><figcaption>Rear wing sweep options.</figcaption></figure>
-          <figure><a href="assets/images/f1-sweep-chart.jpg" target="_blank" rel="noopener"><img src="assets/images/f1-sweep-chart.jpg" alt="Chart of drag against rear wing sweep angle" loading="lazy"></a><figcaption>Drag against sweep angle.</figcaption></figure>
-          <figure><a href="assets/images/f1-airfoils.jpg" target="_blank" rel="noopener"><img src="assets/images/f1-airfoils.jpg" alt="Outlines of the NACA 0012, NACA 63(2)-215 and LS(1)-0417 airfoils" loading="lazy"></a><figcaption>Airfoils compared.</figcaption></figure>
           <figure><a href="assets/images/f1-airfoil-chart.jpg" target="_blank" rel="noopener"><img src="assets/images/f1-airfoil-chart.jpg" alt="Chart of drag for different NACA airfoil shapes" loading="lazy"></a><figcaption>Drag by airfoil shape.</figcaption></figure>
-        </div>
-      </div>
-      <div class="split">
-        <div>
-        <h3>Aerogel wheels</h3>
-        <p>FEA let me design and validate a 0.7-gram wheel before making it, judged by its minimum safety factor. It saved more than $1,000 in material.</p>
-        </div>
-        <div class="tiles two">
-          <figure><a href="assets/images/f1-aero-a.jpg" target="_blank" rel="noopener"><img src="assets/images/f1-aero-a.jpg" alt="FEA safety factor plot of the first wheel design" loading="lazy"></a><figcaption><strong>Safety factor 0.602</strong> <span class="badge no">Rejected</span></figcaption></figure>
-          <figure><a href="assets/images/f1-aero-b.jpg" target="_blank" rel="noopener"><img src="assets/images/f1-aero-b.jpg" alt="FEA safety factor plot of the final wheel design" loading="lazy"></a><figcaption><strong>Safety factor 2.837</strong> <span class="badge yes">Chosen</span></figcaption></figure>
         </div>
       </div>
     </section>
