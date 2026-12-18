@@ -468,7 +468,7 @@ h1, h2, h3, h4, .brand, .hero h1, .page-title, .section-title, .card-meta h3,
 .filters { display: flex; flex-wrap: wrap; gap: 8px; }
 .filters button {
   font: 500 0.92rem/1 var(--ui);
-  min-height: 44px;
+  min-height: 38px;
   padding: 0 16px;
   border-radius: 999px;
   border: 1px solid var(--line);
@@ -501,7 +501,7 @@ h1, h2, h3, h4, .brand, .hero h1, .page-title, .section-title, .card-meta h3,
 .explode.open .lbl, .explode svg:hover .lbl { opacity: 1; }
 .explode button {
   font: 500 0.92rem var(--ui);
-  min-height: 44px;
+  min-height: 38px;
   padding: 0 16px;
   border-radius: 10px;
   border: 1px solid var(--line);

@@ -16,7 +16,7 @@
   <meta property="og:url" content="https://poojanmehta.me/">
   <meta property="og:image" content="https://poojanmehta.me/assets/images/headshot.jpg">
   <meta name="twitter:card" content="summary">
-  <link rel="stylesheet" href="assets/style.css?v=202612180817">
+  <link rel="stylesheet" href="assets/style.css?v=202612180842">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -63,21 +63,28 @@
   </section>
 
   <section aria-labelledby="work">
-    <h2 class="section-title" id="work">Projects</h2>
+    <div class="work-head">
+      <h2 class="section-title" id="work">Projects &amp; Work Experiences</h2>
+      <div class="filters" role="group" aria-label="Filter">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="project" aria-pressed="false">Projects</button>
+        <button type="button" data-filter="work" aria-pressed="false">Work Experiences</button>
+      </div>
+    </div>
     <div class="grid">
-      <a class="card" href="project-tesla-seating.html">
+      <a class="card" data-type="work" href="project-tesla-seating.html">
         <div class="card-img"><img src="assets/images/tesla.jpg" alt="Poojan Mehta standing beside a Tesla sign" style="object-position: center 70%" loading="lazy"></div>
         <div class="card-meta"><h3>Seating design at Tesla</h3><span class="year">2024–present</span></div>
       </a>
-      <a class="card" href="project-hydration-tracker.html">
+      <a class="card" data-type="project" href="project-hydration-tracker.html">
         <div class="card-img"><img src="assets/images/hydration-tracker.jpg" alt="HydrateRx boot and puck on the bottom of a water bottle" loading="lazy"></div>
         <div class="card-meta"><h3>HydrateRx hydration tracker</h3><span class="year">2024</span></div>
       </a>
-      <a class="card" href="project-robot-fea.html">
+      <a class="card" data-type="project" href="project-robot-fea.html">
         <div class="card-img light"><img src="assets/images/clank-thumb.jpg" alt="Full CAD render of the Clank model" loading="lazy"></div>
         <div class="card-meta"><h3>Clank CAD and FEA</h3><span class="year">2023</span></div>
       </a>
-      <a class="card" href="project-f1-in-schools.html">
+      <a class="card" data-type="project" href="project-f1-in-schools.html">
         <div class="card-img light"><img src="assets/images/f1-card.jpg" alt="Render of the AeroFlow Racing F1 in Schools car" loading="lazy"></div>
         <div class="card-meta"><h3>F1 in Schools race car</h3><span class="year">2017–2019</span></div>
       </a>
@@ -95,6 +102,20 @@
     var internal = false;
     try { internal = document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
     if (reload || !internal) document.documentElement.classList.add('intro-play');
+  })();
+</script>
+<script>
+  // Filter the cards: All, Projects, Work Experiences.
+  (function () {
+    var buttons = document.querySelectorAll('.filters button');
+    var cards = document.querySelectorAll('.grid .card');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var f = btn.getAttribute('data-filter');
+        buttons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        cards.forEach(function (c) { c.hidden = f !== 'all' && c.getAttribute('data-type') !== f; });
+      });
+    });
   })();
 </script>
 
