@@ -61,30 +61,8 @@
     <section class="step">
       <div class="split">
         <div>
-        <h2>2. Research</h2>
-        <p>I started with the physics: lift and drag equations, form drag versus skin friction, and how the cartridge's thrust creates torque about the center of mass and pushes the nose into the track. I then looked for ideas in real vehicles:</p>
-        <ul class="steps-list">
-          <li><strong>Dallara DW12 (IndyCar).</strong> Suggested by a Cadillac racing designer we met with. It inspired my front wing and how I routed air around the rear wheels.</li>
-          <li><strong>F1 underbodies.</strong> Flipped from making downforce to making lift.</li>
-          <li><strong>Airplane winglets.</strong> Endplates on both wings to keep high- and low-pressure air from mixing and forming vortices.</li>
-          <li><strong>2017 F1 T-wings.</strong> I tested stabilizer fins, but they shed vortices onto the back of the car.</li>
-        </ul>
-        <p>Our team also met with aerospace professors at Georgia Tech and engineers at Novelis to check the ideas.</p>
-        </div>
-        <div class="tiles two">
-          <figure><a href="assets/images/f1-ref-dallara.jpg" target="_blank" rel="noopener"><img src="assets/images/f1-ref-dallara.jpg" alt="Dallara DW12 IndyCars racing" loading="lazy"></a><figcaption>Dallara DW12 (IndyCar).</figcaption></figure>
-          <figure><a href="assets/images/f1-ref-f1car.jpg" target="_blank" rel="noopener"><img src="assets/images/f1-ref-f1car.jpg" alt="Rear of a Formula 1 car showing its underbody and diffuser" loading="lazy"></a><figcaption>F1 underbody and diffuser.</figcaption></figure>
-          <figure><a href="assets/images/f1-ref-winglet.jpg" target="_blank" rel="noopener"><img src="assets/images/f1-ref-winglet.jpg" alt="Airplane wingtip winglet" loading="lazy"></a><figcaption>Airplane winglet.</figcaption></figure>
-          <figure><a href="assets/images/f1-ref-twing.jpg" target="_blank" rel="noopener"><img src="assets/images/f1-ref-twing.jpg" alt="2017 Formula 1 car with a T-wing" loading="lazy"></a><figcaption>2017 F1 T-wing.</figcaption></figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="step">
-      <div class="split">
-        <div>
-        <h2>3. Concepts and iteration</h2>
-        <p>I designed, tested and analyzed more than 50 designs. Four milestones show how the car changed:</p>
+        <h2>2. Concepts and iteration</h2>
+        <p>I designed, tested and analyzed more than 50 designs. Each one was driven by the physics of the problem: the lift and drag equations, form drag versus skin friction, and how the cartridge's thrust creates torque about the center of mass and pushes the nose into the track. Four milestones show how the car changed:</p>
         <div class="table-wrap">
           <table class="spec-table">
             <thead><tr><th>Design</th><th>Drag</th><th>Lift</th><th>Average run</th></tr></thead>
@@ -110,7 +88,7 @@
     <section class="step">
       <div class="split">
         <div>
-        <h2>4. Wheel design</h2>
+        <h2>3. Wheel design</h2>
         <p>Slow-motion footage showed that the wheels spin slower than the car travels, so they slide more than they roll and their spin is wasted energy. That set my goal: the lightest, lowest-friction wheel that still survives a race.</p>
         <ul class="steps-list">
           <li><strong>Heavy or light.</strong> I tested a heavy, thick-rimmed wheel that spins less against a light one that wastes less energy. Slow-motion RPM analysis showed light wheels clearly won.</li>
@@ -148,29 +126,7 @@
     <section class="step">
       <div class="split">
         <div>
-        <h2>5. CAD and design for manufacturing</h2>
-        <ul class="steps-list">
-          <li><strong>Parametric and direct modeling.</strong> I used parametric modeling for regulated dimensions and the lift channel, direct modeling for the front split, and T-splines for free-form surfaces.</li>
-          <li><strong>Airfoil sweep.</strong> I used a program to run through more than 1,000 NACA airfoils to choose the rear wing, and I generated part variants in MATLAB to import into Fusion 360.</li>
-          <li><strong>FEA shape optimization.</strong> I removed material that carried no load to stay at the 50-gram limit.</li>
-          <li><strong>Manufacturability.</strong> Every edge was filleted to the ball-nose cutter's radius, walls were at least 1.3 mm thick, and dimensions had 0.5 mm of tolerance for machining.</li>
-        </ul>
-        </div>
-        <div class="tiles two">
-          <figure><a href="assets/images/f1-step1.jpg" target="_blank" rel="noopener"><img src="assets/images/f1-step1.jpg" alt="Hand sketch of the car" loading="lazy"></a><figcaption>Step 1: sketch.</figcaption></figure>
-          <figure><a href="assets/images/f1-step2.jpg" target="_blank" rel="noopener"><img src="assets/images/f1-step2.jpg" alt="Dimensioned Fusion 360 sketch of the car side profile" loading="lazy"></a><figcaption>Step 2: dimensioned sketch.</figcaption></figure>
-          <figure><a href="assets/images/f1-step3.jpg" target="_blank" rel="noopener"><img src="assets/images/f1-step3.jpg" alt="Lofted car body with profile sketches" loading="lazy"></a><figcaption>Step 3: lofted body.</figcaption></figure>
-          <figure><a href="assets/images/f1-step4.jpg" target="_blank" rel="noopener"><img src="assets/images/f1-step4.jpg" alt="Finished CAD part with a selected face" loading="lazy"></a><figcaption>Step 4: detailed part.</figcaption></figure>
-          <figure><a href="assets/images/f1-fea-opt1.jpg" target="_blank" rel="noopener"><img src="assets/images/f1-fea-opt1.jpg" alt="FEA shape optimization result on a wheel holder and axle" loading="lazy"></a><figcaption>FEA shape optimization of the wheel holder.</figcaption></figure>
-          <figure><a href="assets/images/f1-fea-opt2.jpg" target="_blank" rel="noopener"><img src="assets/images/f1-fea-opt2.jpg" alt="Second FEA shape optimization result" loading="lazy"></a><figcaption>Shape optimization showing where material can go.</figcaption></figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="step">
-      <div class="split">
-        <div>
-        <h2>6. Virtual testing</h2>
+        <h2>4. Virtual testing</h2>
         <p>I used virtual testing as the step between design and physical testing: CFD to judge aerodynamics, and FEA to make sure parts met their loads with a safety margin.</p>
         <h3>CFD</h3>
         <p>CFD showed the pressure over each wing and how air moved around the wheels.</p>
@@ -195,7 +151,7 @@
     <section class="step">
       <div class="split">
         <div>
-        <h2>7. Physical testing</h2>
+        <h2>5. Physical testing</h2>
         <ul class="steps-list">
           <li><strong>Track testing.</strong> We raced prototypes on a test track and filmed each run at 1,000 fps to see flex, lift and stability.</li>
           <li><strong>Water tunnel.</strong> We built a 2-meter water tunnel from lumber and HDPE and pulled 3D-printed cars through it to see the flow.</li>
@@ -210,7 +166,7 @@
     </section>
 
     <section class="step">
-      <h2>8. Post-test evaluations</h2>
+      <h2>6. Post-test evaluations</h2>
       <p>I tuned each feature by testing options against each other. Drag values are from CFD.</p>
       <div class="split">
         <div>
@@ -269,7 +225,7 @@
     <section class="step">
       <div class="split">
         <div>
-        <h2>9. Manufacturing and assembly</h2>
+        <h2>7. Manufacturing and assembly</h2>
         <ul class="steps-list">
           <li><strong>4th-axis CNC.</strong> As a team, we moved to a 4th-axis setup after Nationals, with targets of all four sides in 2.5 hours and 0.2 mm accuracy. We built the toolpaths in Fusion 360 CAM, 3D-printed a support to stop the block from twisting, and hand-edited the G-code to join all four sides into one program.</li>
           <li><strong>Outsourcing.</strong> We ordered SLS nylon parts from Shapeways, and Novelis lathed our wheel sleeves, which saved more than 40 hours.</li>
@@ -286,7 +242,7 @@
     </section>
 
     <section class="step">
-      <h2>10. The final car</h2>
+      <h2>8. The final car</h2>
       <figure class="photo full">
         <img src="assets/images/f1-exploded.jpg" alt="Exploded view of the final car showing the rear wing, body, wheel holders, front split, bearings, inner wheels, side pods and wheel sleeves" width="2000" height="1182" loading="lazy">
         <figcaption>Exploded view of the World Finals car, from our team's engineering portfolio.</figcaption>
