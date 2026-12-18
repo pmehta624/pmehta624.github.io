@@ -16,7 +16,7 @@
   <meta property="og:url" content="https://poojanmehta.me/">
   <meta property="og:image" content="https://poojanmehta.me/assets/images/headshot.jpg">
   <meta name="twitter:card" content="summary">
-  <link rel="stylesheet" href="assets/style.css?v=202612180801">
+  <link rel="stylesheet" href="assets/style.css?v=202612180803">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -39,12 +39,18 @@
     <!-- Intro animation: a car drives the headshot in, then drives off. Remove this block, the script below and the "Intro animation" CSS to drop it. -->
     <div class="intro">
       <img class="avatar" src="assets/images/headshot.jpg" alt="Poojan Mehta" width="168" height="168">
-      <svg class="intro-car" viewBox="0 0 200 64" aria-hidden="true" focusable="false">
-        <path class="car-body" d="M8 46 L8 37 Q9 31 22 29 L56 25 Q74 9 100 7 L130 7 Q148 9 164 23 L184 28 Q194 31 194 40 L194 46 L176 46 A17 17 0 0 0 142 46 L60 46 A17 17 0 0 0 26 46 Z"/>
-        <path class="car-line" d="M66 25 Q80 14 100 13 L128 13 Q142 14 152 24 Z M108 13 L108 25"/>
-        <g class="wheel"><circle cx="43" cy="48" r="12"/><circle class="hub" cx="43" cy="48" r="4"/></g>
-        <g class="wheel"><circle cx="159" cy="48" r="12"/><circle class="hub" cx="159" cy="48" r="4"/></g>
-        <path class="car-line speed" d="M-30 20 L-8 20 M-40 32 L-12 32 M-24 44 L-4 44"/>
+      <svg class="intro-car" viewBox="0 0 320 112" aria-hidden="true" focusable="false">
+        <defs>
+          <clipPath id="driver-window"><path d="M154 18 Q172 17 186 22 Q202 30 216 46 L154 46 Z"/></clipPath>
+        </defs>
+        <path class="car-body" d="M22 88 L18 70 Q16 52 30 42 Q62 18 122 12 Q162 9 188 17 Q210 25 232 42 Q266 46 294 54 Q304 58 304 70 L302 88 L272 88 A27 27 0 0 0 218 88 L106 88 A27 27 0 0 0 52 88 Z"/>
+        <path class="car-glass" d="M46 46 Q74 26 122 19 Q142 17 154 18 L154 46 Z"/>
+        <path class="car-glass" d="M154 18 Q172 17 186 22 Q202 30 216 46 L154 46 Z"/>
+        <g class="driver" clip-path="url(#driver-window)"><image href="assets/images/headshot.jpg" x="163" y="14" width="40" height="40" preserveAspectRatio="xMidYMid slice"/></g>
+        <path class="car-line" d="M154 18 L154 46 M152 52 L154 82 M288 60 L300 62 M18 58 L28 56"/>
+        <g class="wheel"><circle cx="79" cy="88" r="20"/><circle class="hub" cx="79" cy="88" r="7"/></g>
+        <g class="wheel"><circle cx="245" cy="88" r="20"/><circle class="hub" cx="245" cy="88" r="7"/></g>
+        <path class="car-line speed" d="M-34 40 L-8 40 M-46 58 L-14 58 M-30 76 L-6 76"/>
       </svg>
     </div>
     <h1>Hi, I'm Poojan.</h1>
