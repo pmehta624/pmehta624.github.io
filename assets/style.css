@@ -573,9 +573,9 @@ body { overflow-x: clip; }
 .intro-car .wheel circle { fill: var(--bg); }
 .intro-car .wheel circle:first-child { stroke-dasharray: 10 5; }
 .intro-car .speed { stroke: var(--muted); stroke-width: 2; }
-.intro-play .intro-car { animation: intro-car 2.6s forwards; }
-.intro-play .intro-car .wheel { transform-box: fill-box; transform-origin: center; animation: intro-wheel .5s linear 5; }
-.intro-play .intro .avatar { animation: intro-avatar 2.6s both; }
+.intro-play .intro-car { animation: intro-car 4.2s forwards; }
+.intro-play .intro-car .wheel { transform-box: fill-box; transform-origin: center; animation: intro-wheel .7s linear 6; }
+.intro-play .intro .avatar { animation: intro-avatar 4.2s both; }
 @keyframes intro-car {
   0%   { opacity: 1; transform: translateX(-65vw); animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
   40%  { opacity: 1; transform: translateX(0); }

@@ -16,7 +16,7 @@
   <meta property="og:url" content="https://poojanmehta.me/">
   <meta property="og:image" content="https://poojanmehta.me/assets/images/headshot.jpg">
   <meta name="twitter:card" content="summary">
-  <link rel="stylesheet" href="assets/style.css?v=202612180759">
+  <link rel="stylesheet" href="assets/style.css?v=202612180801">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -80,14 +80,15 @@
   </section>
 </main>
 <script>
-  // Play the intro once per visit, and not for people who prefer reduced motion.
+  // Play the intro on arrival and on refresh, but not when clicking back from another page of
+  // this site, and not for people who prefer reduced motion.
   (function () {
-    try {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      var seen = false;
-      try { seen = sessionStorage.getItem('introPlayed'); sessionStorage.setItem('introPlayed', '1'); } catch (e) {}
-      if (!seen) document.documentElement.classList.add('intro-play');
-    } catch (e) {}
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    var reload = nav && nav.type === 'reload';
+    var internal = false;
+    try { internal = document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
+    if (reload || !internal) document.documentElement.classList.add('intro-play');
   })();
 </script>
 
