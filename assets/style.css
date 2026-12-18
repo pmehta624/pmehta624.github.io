@@ -77,9 +77,8 @@ a { color: inherit; }
   white-space: nowrap;
 }
 .tabs a:hover { background: var(--line); }
-.tabs a[aria-current="page"] { text-decoration: underline; text-underline-offset: 5px; }
-.tabs .tab-cta { background: var(--ink); color: var(--bg); font-weight: 500; }
-.tabs .tab-cta:hover { background: var(--btn-hover); }
+.tabs a[aria-current="page"] { background: var(--ink); color: var(--bg); font-weight: 500; }
+.tabs a[aria-current="page"]:hover { background: var(--btn-hover); }
 
 /* ---------- Buttons ---------- */
 .btn {
