@@ -524,3 +524,4 @@ h1, h2, h3, h4, .brand, .hero h1, .page-title, .section-title, .card-meta h3,
 .side-row .shots.mini { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 40px 0 0; }
 .shots.natural.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 900px) { .side-row { grid-template-columns: 1fr; gap: 0; } .shots.natural.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.side-row .shots.mini.one { grid-template-columns: 1fr; }
