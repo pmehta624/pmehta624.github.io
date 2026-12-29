@@ -614,3 +614,4 @@ body { overflow-x: clip; }
   .split .tiles.four a:hover img { transform: scale(1.9); }
   .split .tiles.four figure:nth-child(4n) img { transform-origin: right center; }
 }
+.video { max-width: 640px; }
