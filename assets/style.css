@@ -615,3 +615,5 @@ body { overflow-x: clip; }
   .split .tiles.four figure:nth-child(4n) img { transform-origin: right center; }
 }
 .video { max-width: 640px; }
+@media (min-width: 900px) { .detail-body > .photo.stack { clear: right; } }
+.detail-body > .photo.wide { max-width: 460px; }
