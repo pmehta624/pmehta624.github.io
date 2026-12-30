@@ -617,3 +617,4 @@ body { overflow-x: clip; }
 .video { max-width: 640px; }
 @media (min-width: 900px) { .detail-body > .photo.stack { clear: right; } }
 .detail-body > .photo.wide { max-width: 460px; }
+.photo figcaption a { color: var(--ink); text-underline-offset: 3px; }
