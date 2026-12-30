@@ -618,3 +618,5 @@ body { overflow-x: clip; }
 @media (min-width: 900px) { .detail-body > .photo.stack { clear: right; } }
 .detail-body > .photo.wide { max-width: 460px; }
 .photo figcaption a { color: var(--ink); text-underline-offset: 3px; }
+.detail-body { display: flow-root; }
+@media (min-width: 900px) { .detail-body > h2:first-of-type { margin-top: 0; } }
