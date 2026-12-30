@@ -393,9 +393,9 @@ p, li, dd { max-width: 66ch; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 760px) {
-  .site-header .wrap { flex-direction: column; align-items: stretch; gap: 10px; }
-  .brand { text-align: center; }
-  .tabs { justify-content: space-between; }
+  .site-header .wrap { gap: 10px; }
+  .brand { white-space: nowrap; }
+  .tabs { gap: 2px; padding: 4px; }
   .tabs a { padding: 7px 10px; font-size: 0.85rem; }
   .grid, .gallery { grid-template-columns: 1fr; gap: 40px; }
   .about-grid { grid-template-columns: 1fr; gap: 32px; }
